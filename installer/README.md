@@ -12,6 +12,8 @@ El panel queda en `http://127.0.0.1:3000` (o en el siguiente puerto libre si el 
 
 ## Publicación de conciertos
 
-Cada concierto añadido o cambio de estado se guarda localmente y se envía al repositorio de GitHub. Si falla la conexión, los datos permanecen guardados en el ordenador; vuelve a conectarte y usa **Sincronizar ahora** para reintentarlo. GitHub Pages publica automáticamente la agenda actualizada.
+Cada concierto añadido, editado, eliminado o cambio de estado se guarda localmente y se envía al repositorio de GitHub. Si falla la conexión, los datos permanecen guardados en el ordenador; vuelve a conectarte y usa **Sincronizar ahora** para reintentarlo. GitHub Pages publica automáticamente la agenda actualizada.
+
+El botón **Cómo ir** de cada concierto abre Google Maps con la dirección guardada en esa ficha.
 
 La contraseña y la clave de sesión se guardan en el archivo `.env` local, excluido del repositorio. No compartas ese archivo.

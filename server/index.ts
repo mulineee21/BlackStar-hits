@@ -145,6 +145,56 @@ function textField(body: Record<string, unknown>, key: string, maxLength: number
   return trimmed.length > 0 && trimmed.length <= maxLength ? trimmed : null;
 }
 
+function concertDetails(
+  body: unknown
+): Omit<TourDate, 'id' | 'completed'> | null {
+  if (typeof body !== 'object' || body === null || Array.isArray(body)) return null;
+  const fields = body as Record<string, unknown>;
+  const date = typeof fields.date === 'string' ? fields.date : '';
+  const dateTimestamp = Date.parse(`${date}T00:00:00.000Z`);
+  const dateIsValid =
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    !Number.isNaN(dateTimestamp) &&
+    new Date(dateTimestamp).toISOString().slice(0, 10) === date;
+  const time = typeof fields.time === 'string' ? fields.time : '';
+  const city = textField(fields, 'city', 80);
+  const venue = textField(fields, 'venue', 160);
+  const eventTitle = textField(fields, 'eventTitle', 120);
+  const format = textField(fields, 'format', 100);
+  const access = textField(fields, 'access', 100);
+  const address = textField(fields, 'address', 200);
+  const notes = typeof fields.notes === 'string' ? fields.notes.trim() : '';
+
+  if (
+    !dateIsValid ||
+    !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time) ||
+    !city ||
+    !venue ||
+    !eventTitle ||
+    !format ||
+    !access ||
+    !address ||
+    notes.length > 1000
+  ) {
+    return null;
+  }
+
+  const concertDate = new Date(dateTimestamp);
+  return {
+    day: String(concertDate.getUTCDate()).padStart(2, '0'),
+    month: monthLabels[concertDate.getUTCMonth()],
+    year: String(concertDate.getUTCFullYear()),
+    time,
+    city,
+    venue,
+    eventTitle,
+    format,
+    access,
+    address,
+    notes,
+  };
+}
+
 app.get('/api/concerts', async (_request, response) => {
   try {
     response.json(await readConcerts());
@@ -254,52 +304,16 @@ app.post('/api/admin/sync', requireAdmin, async (_request, response) => {
 });
 
 app.post('/api/admin/concerts', requireAdmin, async (request, response) => {
-  const body = request.body as Record<string, unknown>;
-  const date = typeof body.date === 'string' ? body.date : '';
-  const dateTimestamp = Date.parse(`${date}T00:00:00.000Z`);
-  const dateIsValid =
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    !Number.isNaN(dateTimestamp) &&
-    new Date(dateTimestamp).toISOString().slice(0, 10) === date;
-  const time = typeof body.time === 'string' ? body.time : '';
-  const city = textField(body, 'city', 80);
-  const venue = textField(body, 'venue', 160);
-  const eventTitle = textField(body, 'eventTitle', 120);
-  const format = textField(body, 'format', 100);
-  const access = textField(body, 'access', 100);
-  const address = textField(body, 'address', 200);
-  const notes = typeof body.notes === 'string' ? body.notes.trim() : '';
-
-  if (
-    !dateIsValid ||
-    !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time) ||
-    !city ||
-    !venue ||
-    !eventTitle ||
-    !format ||
-    !access ||
-    !address ||
-    notes.length > 1000
-  ) {
+  const details = concertDetails(request.body);
+  if (!details) {
     response.status(400).json({ error: 'Revisa la fecha y completa todos los campos obligatorios.' });
     return;
   }
 
   try {
-    const concertDate = new Date(dateTimestamp);
     const concert: TourDate = {
       id: randomUUID(),
-      day: String(concertDate.getUTCDate()).padStart(2, '0'),
-      month: monthLabels[concertDate.getUTCMonth()],
-      year: String(concertDate.getUTCFullYear()),
-      time,
-      city,
-      venue,
-      eventTitle,
-      format,
-      access,
-      address,
-      notes,
+      ...details,
       completed: false,
     };
     const concerts = await readConcerts();
@@ -318,6 +332,66 @@ app.post('/api/admin/concerts', requireAdmin, async (request, response) => {
   } catch (error) {
     console.error('No se pudo guardar el concierto:', error);
     response.status(500).json({ error: 'No se pudo guardar el concierto.' });
+  }
+});
+
+app.put('/api/admin/concerts/:id', requireAdmin, async (request, response) => {
+  const details = concertDetails(request.body);
+  if (!details) {
+    response.status(400).json({ error: 'Revisa la fecha y completa todos los campos obligatorios.' });
+    return;
+  }
+
+  try {
+    const concerts = await readConcerts();
+    const concert = concerts.find((item) => item.id === request.params.id);
+    if (!concert) {
+      response.status(404).json({ error: 'No se encontró ese concierto.' });
+      return;
+    }
+
+    Object.assign(concert, details);
+    await saveConcerts(concerts);
+    try {
+      await queueConcertSync();
+    } catch (error) {
+      console.error('El concierto se editó localmente, pero no se pudo subir a GitHub:', error);
+      response.status(502).json({
+        error: 'El concierto se editó en este ordenador, pero no se pudo subir a GitHub. Revisa la conexión y pulsa «Sincronizar ahora».',
+      });
+      return;
+    }
+    response.json({ concert });
+  } catch (error) {
+    console.error('No se pudo editar el concierto:', error);
+    response.status(500).json({ error: 'No se pudo editar el concierto.' });
+  }
+});
+
+app.delete('/api/admin/concerts/:id', requireAdmin, async (request, response) => {
+  try {
+    const concerts = await readConcerts();
+    const concertIndex = concerts.findIndex((item) => item.id === request.params.id);
+    if (concertIndex === -1) {
+      response.status(404).json({ error: 'No se encontró ese concierto.' });
+      return;
+    }
+
+    concerts.splice(concertIndex, 1);
+    await saveConcerts(concerts);
+    try {
+      await queueConcertSync();
+    } catch (error) {
+      console.error('El concierto se quitó localmente, pero no se pudo subir a GitHub:', error);
+      response.status(502).json({
+        error: 'El concierto se quitó en este ordenador, pero no se pudo subir a GitHub. Revisa la conexión y pulsa «Sincronizar ahora».',
+      });
+      return;
+    }
+    response.json({ deleted: true });
+  } catch (error) {
+    console.error('No se pudo quitar el concierto:', error);
+    response.status(500).json({ error: 'No se pudo quitar el concierto.' });
   }
 });
 

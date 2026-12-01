@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowLeft, Check, LogOut, Plus, RotateCcw, Upload } from 'lucide-react';
+import { ArrowLeft, Check, LogOut, Pencil, Plus, RotateCcw, Save, Trash2, Upload } from 'lucide-react';
 import { isTourDate, isTourDateList, type TourDate } from '../data/tourTypes';
 
 interface ConcertForm {
@@ -140,6 +140,7 @@ export function AdminPage() {
   const [password, setPassword] = useState('');
   const [concerts, setConcerts] = useState<TourDate[]>([]);
   const [form, setForm] = useState(initialForm);
+  const [editingConcertId, setEditingConcertId] = useState('');
   const [busy, setBusy] = useState(false);
   const [busyConcertId, setBusyConcertId] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -238,17 +239,23 @@ export function AdminPage() {
     }
   };
 
-  const handleAddConcert = async (event: FormEvent<HTMLFormElement>) => {
+  const handleSaveConcert = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setBusy(true);
     setErrorMessage('');
     setNotice('');
 
     try {
-      const payload = await requestApi('/api/admin/concerts', {
-        method: 'POST',
+      const editing = Boolean(editingConcertId);
+      const payload = await requestApi(
+        editing
+          ? `/api/admin/concerts/${encodeURIComponent(editingConcertId)}`
+          : '/api/admin/concerts',
+        {
+        method: editing ? 'PUT' : 'POST',
         body: JSON.stringify(form),
-      });
+        }
+      );
       if (!isRecord(payload)) {
         throw new Error('El servidor no devolvió los datos del concierto guardado.');
       }
@@ -256,12 +263,19 @@ export function AdminPage() {
       if (!isTourDate(newConcert)) {
         throw new Error('El servidor no devolvió los datos del concierto guardado.');
       }
-      setConcerts((current) => sortConcerts([...current, newConcert]));
+      setConcerts((current) =>
+        sortConcerts(
+          editing
+            ? current.map((concert) => (concert.id === newConcert.id ? newConcert : concert))
+            : [...current, newConcert]
+        )
+      );
       setForm(initialForm);
-      setNotice('Concierto añadido y subido a GitHub.');
+      setEditingConcertId('');
+      setNotice(editing ? 'Concierto editado y subido a GitHub.' : 'Concierto añadido y subido a GitHub.');
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'No se pudo añadir el concierto.';
+        error instanceof Error ? error.message : 'No se pudo guardar el concierto.';
       setErrorMessage(message);
       try {
         setConcerts(sortConcerts(await loadConcerts()));
@@ -272,6 +286,61 @@ export function AdminPage() {
       }
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleStartEditing = (concert: TourDate) => {
+    setEditingConcertId(concert.id);
+    setForm({
+      date: new Date(dateValue(concert)).toISOString().slice(0, 10),
+      time: concert.time,
+      city: concert.city,
+      venue: concert.venue,
+      eventTitle: concert.eventTitle,
+      format: concert.format,
+      access: concert.access,
+      address: concert.address,
+      notes: concert.notes,
+    });
+    setErrorMessage('');
+    setNotice('');
+  };
+
+  const handleCancelEditing = () => {
+    setEditingConcertId('');
+    setForm(initialForm);
+    setErrorMessage('');
+    setNotice('');
+  };
+
+  const handleDeleteConcert = async (concert: TourDate) => {
+    const confirmed = window.confirm(
+      `¿Quieres quitar "${concert.venue}" de la agenda? Dejará de aparecer en la página web.`
+    );
+    if (!confirmed) return;
+
+    setBusyConcertId(concert.id);
+    setErrorMessage('');
+    setNotice('');
+    try {
+      await requestApi(`/api/admin/concerts/${encodeURIComponent(concert.id)}`, {
+        method: 'DELETE',
+      });
+      setConcerts((current) => current.filter((item) => item.id !== concert.id));
+      if (editingConcertId === concert.id) handleCancelEditing();
+      setNotice('Concierto quitado de la agenda y sincronizado con GitHub.');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'No se pudo quitar el concierto.';
+      setErrorMessage(message);
+      try {
+        setConcerts(sortConcerts(await loadConcerts()));
+      } catch (refreshError) {
+        const refreshMessage =
+          refreshError instanceof Error ? refreshError.message : 'No se pudo actualizar la agenda.';
+        setErrorMessage(`${message} ${refreshMessage}`);
+      }
+    } finally {
+      setBusyConcertId('');
     }
   };
 
@@ -367,7 +436,7 @@ export function AdminPage() {
           <section className="mx-auto max-w-md rounded-2xl border border-white/10 bg-[#090A0F] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-bold uppercase">Acceso de administrador</h2>
             <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-              Inicia sesión para añadir conciertos y actualizar su estado.
+              Inicia sesión para añadir, editar y quitar conciertos, y actualizar su estado.
             </p>
 
             {configured === false ? (
@@ -410,12 +479,14 @@ export function AdminPage() {
         ) : (
           <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <section className="rounded-2xl border border-white/10 bg-[#090A0F] p-6 sm:p-8">
-              <h2 className="font-display text-2xl font-bold uppercase">Añadir concierto</h2>
+              <h2 className="font-display text-2xl font-bold uppercase">
+                {editingConcertId ? 'Editar concierto' : 'Añadir concierto'}
+              </h2>
               <p className="mt-2 text-sm text-[#A1A1AA]">
                 Completa los datos para publicarlo en la agenda. Cada cambio se sube a GitHub.
               </p>
 
-              <form onSubmit={handleAddConcert} className="mt-6 space-y-5">
+              <form onSubmit={handleSaveConcert} className="mt-6 space-y-5">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <Field
                     id="concert-date"
@@ -481,14 +552,30 @@ export function AdminPage() {
                     className="mt-2 w-full resize-y rounded-md border border-white/15 bg-[#040406] px-4 py-3 text-sm text-[#ECECF0] focus:border-[#2563EB] focus:outline-none"
                   />
                 </label>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="inline-flex items-center justify-center gap-2 rounded-md bg-[#991B1B] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:cursor-wait disabled:opacity-50"
-                >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  {busy ? 'Guardando...' : 'Añadir concierto'}
-                </button>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-[#991B1B] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#B91C1C] disabled:cursor-wait disabled:opacity-50"
+                  >
+                    {editingConcertId ? (
+                      <Save className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    {busy ? 'Guardando...' : editingConcertId ? 'Guardar cambios' : 'Añadir concierto'}
+                  </button>
+                  {editingConcertId && (
+                    <button
+                      type="button"
+                      onClick={handleCancelEditing}
+                      disabled={busy}
+                      className="rounded-md border border-white/15 px-5 py-3 text-sm text-[#C4C4CC] transition-colors hover:border-white/30 hover:text-white disabled:opacity-50"
+                    >
+                      Cancelar edición
+                    </button>
+                  )}
+                </div>
               </form>
             </section>
 
@@ -544,27 +631,47 @@ export function AdminPage() {
                           {concert.completed ? 'Finalizado' : 'Próximo'}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => handleToggleCompleted(concert)}
-                        disabled={busyConcertId === concert.id}
-                        className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50 ${
-                          concert.completed
-                            ? 'border-white/15 text-[#A1A1AA] hover:border-[#2563EB] hover:text-white'
-                            : 'border-[#1D4ED8]/60 text-[#BFDBFE] hover:bg-[#1D4ED8]/20'
-                        }`}
-                      >
-                        {concert.completed ? (
-                          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-                        ) : (
-                          <Check className="h-4 w-4" aria-hidden="true" />
-                        )}
-                        {busyConcertId === concert.id
-                          ? 'Actualizando...'
-                          : concert.completed
-                            ? 'Marcar como próximo'
-                            : 'Marcar terminado'}
-                      </button>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleStartEditing(concert)}
+                          disabled={busy || Boolean(busyConcertId)}
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-white/15 px-3 py-2.5 text-xs font-semibold text-[#C4C4CC] transition-colors hover:border-[#2563EB] hover:text-white disabled:cursor-wait disabled:opacity-50"
+                        >
+                          <Pencil className="h-4 w-4" aria-hidden="true" />
+                          Editar
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteConcert(concert)}
+                          disabled={busy || Boolean(busyConcertId)}
+                          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-[#EF4444]/40 px-3 py-2.5 text-xs font-semibold text-[#FCA5A5] transition-colors hover:bg-[#EF4444]/10 disabled:cursor-wait disabled:opacity-50"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          Quitar
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleCompleted(concert)}
+                          disabled={busy || Boolean(busyConcertId)}
+                          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-md border px-3 py-2.5 text-xs font-semibold transition-colors disabled:cursor-wait disabled:opacity-50 ${
+                            concert.completed
+                              ? 'border-white/15 text-[#A1A1AA] hover:border-[#2563EB] hover:text-white'
+                              : 'border-[#1D4ED8]/60 text-[#BFDBFE] hover:bg-[#1D4ED8]/20'
+                          }`}
+                        >
+                          {concert.completed ? (
+                            <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                          ) : (
+                            <Check className="h-4 w-4" aria-hidden="true" />
+                          )}
+                          {busyConcertId === concert.id
+                            ? 'Actualizando...'
+                            : concert.completed
+                              ? 'Marcar como próximo'
+                              : 'Marcar terminado'}
+                        </button>
+                      </div>
                     </article>
                   ))
                 )}

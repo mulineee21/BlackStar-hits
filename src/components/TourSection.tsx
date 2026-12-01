@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
-import { MapPin, Clock, Ticket, X } from 'lucide-react';
+import { MapPin, Clock, Ticket, Navigation, X } from 'lucide-react';
 import staticConcerts from '../../data/concerts.json';
 import { isTourDateList, type TourDate } from '../data/tourTypes';
 
@@ -308,11 +308,13 @@ export function TourSection() {
                     Cerrar
                   </button>
                   <a
-                    href="#contratacion"
-                    onClick={() => setSelectedConcert(null)}
-                    className="px-5 py-2.5 text-xs font-semibold bg-[#991B1B] text-white rounded-md hover:bg-[#B91C1C] transition-colors whitespace-nowrap"
+                    href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(selectedConcert.address)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-md bg-[#991B1B] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C] whitespace-nowrap"
                   >
-                    Consultar lista o reservas
+                    <Navigation className="h-4 w-4" aria-hidden="true" />
+                    Cómo ir
                   </a>
                 </div>
               </div>
