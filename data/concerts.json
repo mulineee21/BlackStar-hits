@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sabadell-sam",
+    "day": "14",
+    "month": "MAR",
+    "year": "2026",
+    "time": "22:00",
+    "city": "Sabadell",
+    "venue": "Escenario SAM Fest · Parc Catalunya",
+    "eventTitle": "Noche de Rock & Heavy Clásico",
+    "format": "Concierto Completo · 110 min",
+    "access": "Acceso Libre",
+    "address": "Parc de Catalunya, 08206 Sabadell, Barcelona",
+    "notes": "Presentación especial junto al colectivo Sabadell Acció Musical con repertorio íntegro de clásicos 70s y 80s.",
+    "completed": true
+  },
+  {
+    "id": "calella-ingeni",
+    "day": "04",
+    "month": "ABR",
+    "year": "2026",
+    "time": "23:00",
+    "city": "Calella",
+    "venue": "Bar Ingeni · Sala de Directos",
+    "eventTitle": "Sesión Eléctrica en El Maresme",
+    "format": "Club Show · Aforo Íntimo",
+    "access": "Taquilla en Sala",
+    "address": "Carrer de l’Església, Calella, Barcelona",
+    "notes": "Regreso a uno de nuestros escenarios habituales en la costa. Apertura de puertas a las 22:15 h.",
+    "completed": true
+  },
+  {
+    "id": "barcelona-club",
+    "day": "23",
+    "month": "MAY",
+    "year": "2026",
+    "time": "21:30",
+    "city": "Barcelona",
+    "venue": "Circuito Rock · Poblenou",
+    "eventTitle": "Black Star Hits: Tributo 70s–80s",
+    "format": "Sala Principal · Dos Pases",
+    "access": "Reserva Anticipada",
+    "address": "Distrito de Sant Martí, Poblenou, Barcelona",
+    "notes": "Set extendido con invitados especiales y estreno de nuevos clásicos de Scorpions y Deep Purple en el repertorio.",
+    "completed": true
+  },
+  {
+    "id": "terrassa-valles",
+    "day": "19",
+    "month": "JUN",
+    "year": "2026",
+    "time": "22:30",
+    "city": "Terrassa",
+    "venue": "Espai Musical del Vallès",
+    "eventTitle": "Especial Solsticio Hard Rock",
+    "format": "Directo al Aire Libre",
+    "access": "Entrada Gratuita",
+    "address": "Parc de Vallparadís, Terrassa, Barcelona",
+    "notes": "Sonido clásico de gran formato al aire libre celebrando el inicio de la gira de verano por Cataluña.",
+    "completed": true
+  }
+]

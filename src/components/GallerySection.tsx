@@ -60,8 +60,8 @@ export function GallerySection() {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#A1A1AA] max-w-md leading-relaxed">
-            Instantes capturados en conciertos por Barcelona, Sabadell y Calella. Haz clic en
-            cualquier fotografía para abrir el visor completo.
+            Fotografías reales de Black Star Hits, sus integrantes y actuaciones. Haz clic en
+            cualquier imagen para abrirla en grande.
           </p>
         </motion.div>
 

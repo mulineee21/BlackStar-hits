@@ -1,14 +1,18 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { MapPin, Clock, Ticket, X } from 'lucide-react';
-import { TOUR_DATES, type TourDate } from '../data/bandData';
+import staticConcerts from '../../data/concerts.json';
+import { isTourDateList, type TourDate } from '../data/tourTypes';
 
-type CityFilter = 'Todos' | 'Barcelona' | 'Sabadell' | 'Calella' | 'Terrassa';
+type CityFilter = string;
 
 export function TourSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [cityFilter, setCityFilter] = useState<CityFilter>('Todos');
   const [selectedConcert, setSelectedConcert] = useState<TourDate | null>(null);
+  const [tourDates, setTourDates] = useState<TourDate[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -26,12 +30,49 @@ export function TourSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const cities: CityFilter[] = ['Todos', 'Sabadell', 'Calella', 'Barcelona', 'Terrassa'];
+  useEffect(() => {
+    if (!import.meta.env.DEV) {
+      if (isTourDateList(staticConcerts)) {
+        setTourDates(staticConcerts);
+      } else {
+        setLoadError('La lista de conciertos integrada no tiene un formato válido.');
+      }
+      setLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+
+    const loadTourDates = async () => {
+      try {
+        const response = await fetch('/api/concerts', { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`No se pudieron cargar los conciertos (HTTP ${response.status}).`);
+        }
+
+        const data: unknown = await response.json();
+        if (!isTourDateList(data)) {
+          throw new Error('La lista de conciertos recibida no tiene un formato válido.');
+        }
+        setTourDates(data);
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        setLoadError(error instanceof Error ? error.message : 'No se pudieron cargar los conciertos.');
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    };
+
+    void loadTourDates();
+    return () => controller.abort();
+  }, []);
+
+  const cities: CityFilter[] = ['Todos', ...new Set(tourDates.map((item) => item.city))];
 
   const filteredDates =
     cityFilter === 'Todos'
-      ? TOUR_DATES
-      : TOUR_DATES.filter((item) => item.city === cityFilter);
+      ? tourDates
+      : tourDates.filter((item) => item.city === cityFilter);
 
   return (
     <section
@@ -80,7 +121,7 @@ export function TourSection() {
               className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}
             >
-              Próximas descargas en <span className="text-[#2563EB]">Cataluña</span>.
+              Conciertos en <span className="text-[#2563EB]">Cataluña</span>.
             </h2>
           </div>
 
@@ -112,11 +153,20 @@ export function TourSection() {
 
         {/* Concert Rows */}
         <div className="divide-y divide-white/10 border-b border-white/10">
-          {filteredDates.map((concert, idx) => (
+          {loading ? (
+            <p className="py-8 text-sm text-[#A1A1AA]">Cargando conciertos...</p>
+          ) : loadError ? (
+            <p role="alert" className="py-8 text-sm text-[#EF4444]">
+              {loadError}
+            </p>
+          ) : filteredDates.length === 0 ? (
+            <p className="py-8 text-sm text-[#A1A1AA]">Todavía no hay conciertos en esta ciudad.</p>
+          ) : (
+            filteredDates.map((concert, idx) => (
             <motion.article
               key={concert.id}
               initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: concert.completed ? 0.55 : 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.45,
@@ -138,10 +188,18 @@ export function TourSection() {
 
               {/* Venue & Unboxed Metadata */}
               <div className="md:col-span-6">
-                <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase text-[#ECECF0]">
+                <h3
+                  className={`font-display text-3xl sm:text-4xl font-bold uppercase text-[#ECECF0] ${
+                    concert.completed ? 'line-through decoration-white/40 decoration-1' : ''
+                  }`}
+                >
                   {concert.venue}
                 </h3>
-                <p className="mt-1 text-sm sm:text-base font-medium text-[#C4C4CC]">
+                <p
+                  className={`mt-1 text-sm sm:text-base font-medium text-[#C4C4CC] ${
+                    concert.completed ? 'line-through decoration-white/40 decoration-1' : ''
+                  }`}
+                >
                   {concert.eventTitle}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-[#A1A1AA]">
@@ -150,6 +208,12 @@ export function TourSection() {
                   <span>{concert.format}</span>
                   <span aria-hidden="true">·</span>
                   <span className="text-[#EF4444] font-medium">{concert.access}</span>
+                  {concert.completed && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="text-[#71717A]">Finalizado</span>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -164,7 +228,8 @@ export function TourSection() {
                 </button>
               </div>
             </motion.article>
-          ))}
+            ))
+          )}
         </div>
       </div>
 

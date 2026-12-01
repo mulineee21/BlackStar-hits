@@ -1,3 +1,11 @@
+import heroImage from '../../img/WELCOME.webp';
+import antonioImage from '../../img/Antonio.webp';
+import bateriaImage from '../../img/bateria.webp';
+import gualImage from '../../img/gual.webp';
+import jofImage from '../../img/jof.webp';
+import vicenteImage from '../../img/Vicente.webp';
+export type { TourDate } from './tourTypes';
+
 export interface BandMember {
   id: string;
   name: string;
@@ -34,21 +42,6 @@ export interface SetlistChapter {
   tracks: SetlistTrack[];
 }
 
-export interface TourDate {
-  id: string;
-  day: string;
-  month: string;
-  year: string;
-  time: string;
-  city: 'Barcelona' | 'Sabadell' | 'Calella' | 'Terrassa';
-  venue: string;
-  eventTitle: string;
-  format: string;
-  access: string;
-  address: string;
-  notes: string;
-}
-
 export interface GalleryItem {
   id: string;
   src: string;
@@ -61,7 +54,86 @@ export interface GalleryItem {
   aspectClass: string;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_neon_rock_stage_1796146869787.jpg';
+const legacyGalleryImages = import.meta.glob<string>(
+  [
+    '../../img/[2-9].webp',
+    '../../img/1[0-9].webp',
+    '../../img/2[0-9].webp',
+    '../../img/3[0-8].webp',
+    '../../img/4[5-9].webp',
+    '../../img/5[0-5].webp',
+  ],
+  {
+    eager: true,
+    query: '?url',
+    import: 'default',
+  }
+);
+
+const legacyGalleryPhotoNumbers = [
+  ...Array.from({ length: 37 }, (_, index) => index + 2),
+  ...Array.from({ length: 11 }, (_, index) => index + 45),
+];
+
+const galleryTitles: Record<number, string> = {
+  2: 'Guitarra bajo el sol',
+  3: 'Bajo y batería, mismo pulso',
+  4: 'La voz que abre el concierto',
+  5: 'Bajo con actitud',
+  6: 'El riff en blanco y negro',
+  7: 'Mirada de rock',
+  8: 'Antes del siguiente acorde',
+  9: 'El bajo toma el primer plano',
+  10: 'Entre humo y púrpura',
+  11: 'Bàdia Rock XXIV',
+  12: 'Cantar hasta el último acorde',
+  13: 'Howler Toad: noche de rock',
+  14: 'Verde eléctrico',
+  15: 'Acordes a todo volumen',
+  16: 'La estrella en la guitarra',
+  17: 'El bajo no se queda quieto',
+  18: 'Inferno Rock en Terrassa',
+  19: 'La camiseta de la banda',
+  20: 'Rock Live en Ceferino',
+  21: 'Verde eléctrico al bajo',
+  22: 'El público también toca',
+  23: 'Motores, amigos y rock',
+  24: 'Un escenario, cinco historias',
+  25: 'Retratos tras la estrella',
+  26: 'Dos guitarras, una descarga',
+  27: 'La base de todo',
+  28: 'Manos sobre las cuerdas',
+  29: 'Cerca del riff',
+  30: 'Jof al micrófono',
+  31: 'En plena descarga',
+  32: 'Guitarra al aire libre',
+  33: 'El riff sigue sonando',
+  34: 'La voz se apodera del escenario',
+  35: 'José Gual marca el ritmo',
+  36: 'Bajo la luz azul',
+  37: 'Rock clásico, guitarra al frente',
+  38: 'Últimos acordes de la noche',
+  45: 'La noche se enciende',
+  46: 'Rock entre luces rojas',
+  47: 'Primera fila y volumen a tope',
+  48: 'Un directo en rojo y azul',
+  49: 'La banda en plena faena',
+  50: 'Entre amigos y amplificadores',
+  51: 'Guitarras frente a frente',
+  52: 'Duelo de cuerdas',
+  53: 'Cara a cara sobre el escenario',
+  54: 'La banda y su público',
+  55: 'El último acorde',
+};
+
+const galleryDescriptions: Record<number, string> = {
+  2: 'Guitarrista de Black Star Hits tocando en directo',
+  3: 'José Gual al bajo y Quim a la batería durante una actuación',
+  4: 'Jof cantando en directo con Black Star Hits',
+  5: 'José Gual tocando el bajo durante una actuación',
+};
+
+export const HERO_IMAGE = heroImage;
 
 export const BAND_MEMBERS: BandMember[] = [
   {
@@ -73,8 +145,8 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'La garganta y el nervio de Black Star Hits. Con un registro rasgado heredado del hard rock británico de los setenta, Jof convierte cada sala en un estadio desde el primer acorde.',
     gear: ['Shure 55SH Series II Chrome', 'In-Ear Monitor Analógico', 'Pedal Preamp Vocal a Válvulas'],
     influences: 'Robert Plant · Bon Scott · Klaus Meine',
-    image: '/src/assets/images/vocalist_neon_stage_1796146869858.jpg',
-    imageAlt: 'Jof cantando con micrófono cromado bajo luces neón rojo y azul en directo',
+    image: jofImage,
+    imageAlt: 'Retrato de Jof, cantante de Black Star Hits',
     accentColor: '#B91C1C',
     visualType: 'photo',
   },
@@ -86,8 +158,8 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'Arquitecto fundacional del sonido Black Star Hits. Sus riffs gruesos y afinaciones clásicas sostienen la columna vertebral de la banda con fidelidad absoluta al timbre valvular.',
     gear: ['Gibson Les Paul Standard Black/Sunburst', 'Cabezal Marshall JCM800 100W', 'Overdrive Clásico Analógico'],
     influences: 'Jimmy Page · Tony Iommi · Malcolm Young',
-    image: '/src/assets/images/guitars_neon_stage_1796146871944.jpg',
-    imageAlt: 'Vicente y Antonio tocando guitarras eléctricas bajo focos rojo neón y azul eléctrico',
+    image: vicenteImage,
+    imageAlt: 'Retrato de Vicente, guitarrista de Black Star Hits',
     accentColor: '#1D4ED8',
     visualType: 'photo',
   },
@@ -99,8 +171,10 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'Precisión melódica y ataque incisivo en los solos. Forma junto a Vicente un muro de guitarras dobladas al estilo clásico de los ochenta, sumando potencia en los coros de estadio.',
     gear: ['Fender Stratocaster Vintage Black', 'Amplificador Fender Deluxe Reverb', 'Delay Analógico & Wah CryBaby'],
     influences: 'Ritchie Blackmore · Ace Frehley · Rudolf Schenker',
+    image: antonioImage,
+    imageAlt: 'Retrato de Antonio, guitarrista de Black Star Hits',
     accentColor: '#1D4ED8',
-    visualType: 'guitar-svg',
+    visualType: 'photo',
   },
   {
     id: 'jose-gual',
@@ -110,8 +184,8 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'El peso específico del directo. Líneas de bajo firmes, pegada con púa y dedos que conectan la batería con el muro de guitarras para hacer vibrar el suelo de cada sala.',
     gear: ['Fender Precision Bass Sunburst', 'Ampeg SVT Classic Stack', 'Compresor Óptico de Estudio'],
     influences: 'John Paul Jones · Geezer Butler · Cliff Williams',
-    image: '/src/assets/images/band_rhythm_section_1796084048567.jpg',
-    imageAlt: 'José Gual al bajo y Quim a la batería durante un concierto nocturno',
+    image: gualImage,
+    imageAlt: 'Retrato de José Gual, bajista de Black Star Hits',
     accentColor: '#B91C1C',
     visualType: 'photo',
   },
@@ -123,8 +197,10 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'Pulso implacable y dinámica de rock clásico. Cada golpe de caja y platillo marca el compás exacto entre el groove pesado de los setenta y la contundencia del heavy ochentero.',
     gear: ['Batería Ludwig Vintage Maple', 'Platos Zildjian Avedis Series', 'Caja Latón Martillado 14x6.5'],
     influences: 'John Bonham · Phil Rudd · Cozy Powell',
+    image: bateriaImage,
+    imageAlt: 'Retrato de Quim, baterista de Black Star Hits',
     accentColor: '#00D2FF',
-    visualType: 'drums-svg',
+    visualType: 'photo',
   },
 ];
 
@@ -248,119 +324,38 @@ export const SETLIST_CHAPTERS: SetlistChapter[] = [
   },
 ];
 
-export const TOUR_DATES: TourDate[] = [
-  {
-    id: 'sabadell-sam',
-    day: '14',
-    month: 'MAR',
-    year: '2026',
-    time: '22:00',
-    city: 'Sabadell',
-    venue: 'Escenario SAM Fest · Parc Catalunya',
-    eventTitle: 'Noche de Rock & Heavy Clásico',
-    format: 'Concierto Completo · 110 min',
-    access: 'Acceso Libre',
-    address: 'Parc de Catalunya, 08206 Sabadell, Barcelona',
-    notes: 'Presentación especial junto al colectivo Sabadell Acció Musical con repertorio íntegro de clásicos 70s y 80s.',
-  },
-  {
-    id: 'calella-ingeni',
-    day: '04',
-    month: 'ABR',
-    year: '2026',
-    time: '23:00',
-    city: 'Calella',
-    venue: 'Bar Ingeni · Sala de Directos',
-    eventTitle: 'Sesión Eléctrica en El Maresme',
-    format: 'Club Show · Aforo Íntimo',
-    access: 'Taquilla en Sala',
-    address: 'Carrer de l’Església, Calella, Barcelona',
-    notes: 'Regreso a uno de nuestros escenarios habituales en la costa. Apertura de puertas a las 22:15 h.',
-  },
-  {
-    id: 'barcelona-club',
-    day: '23',
-    month: 'MAY',
-    year: '2026',
-    time: '21:30',
-    city: 'Barcelona',
-    venue: 'Circuito Rock · Poblenou',
-    eventTitle: 'Black Star Hits: Tributo 70s–80s',
-    format: 'Sala Principal · Dos Pases',
-    access: 'Reserva Anticipada',
-    address: 'Distrito de Sant Martí, Poblenou, Barcelona',
-    notes: 'Set extendido con invitados especiales y estreno de nuevos clásicos de Scorpions y Deep Purple en el repertorio.',
-  },
-  {
-    id: 'terrassa-valles',
-    day: '19',
-    month: 'JUN',
-    year: '2026',
-    time: '22:30',
-    city: 'Terrassa',
-    venue: 'Espai Musical del Vallès',
-    eventTitle: 'Especial Solsticio Hard Rock',
-    format: 'Directo al Aire Libre',
-    access: 'Entrada Gratuita',
-    address: 'Parc de Vallparadís, Terrassa, Barcelona',
-    notes: 'Sonido clásico de gran formato al aire libre celebrando el inicio de la gira de verano por Cataluña.',
-  },
-];
+export const GALLERY_PHOTOS: GalleryItem[] = legacyGalleryPhotoNumbers.map((imageNumber, index) => {
+  const src = legacyGalleryImages[`../../img/${imageNumber}.webp`];
+  if (!src) {
+    throw new Error(`Missing legacy gallery image: ${imageNumber}.webp`);
+  }
 
-export const GALLERY_PHOTOS: GalleryItem[] = [
-  {
-    id: 'crowd-bcn',
-    src: '/src/assets/images/crowd_neon_arena_1796146871426.jpg',
-    alt: 'Vista desde el escenario hacia el público bajo focos rojo neón y azul eléctrico en Barcelona',
-    title: 'Desde el escenario hacia la pista',
-    location: 'Barcelona',
-    year: '2025',
-    cameraNote: '35mm · f/2.0 · Trusses neón rojo y azul',
-    spanClass: 'md:col-span-2 md:row-span-2',
-    aspectClass: 'aspect-[16/10]',
-  },
-  {
-    id: 'guitar-duel',
-    src: '/src/assets/images/guitars_neon_stage_1796146871944.jpg',
-    alt: 'Vicente y Antonio en duelo de guitarras frente a pantallas Marshall bajo luz roja y azul neón',
-    title: 'Duelo de guitarras dobladas',
-    location: 'Sabadell · SAM Fest',
-    year: '2025',
-    cameraNote: '35mm · ISO 1600 · En directo',
-    spanClass: 'md:col-span-1',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
-    id: 'gear-amp',
-    src: '/src/assets/images/gallery_gear_closeup_1796084048506.jpg',
-    alt: 'Guitarra eléctrica Les Paul Sunburst apoyada en amplificador valvular y pedales',
-    title: 'Válvulas calientes antes de salir',
-    location: 'Calella · Prueba de sonido',
-    year: '2025',
-    cameraNote: '50mm · Tungsteno y pedales',
-    spanClass: 'md:col-span-1',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
-    id: 'jof-vocals',
-    src: '/src/assets/images/vocalist_neon_stage_1796146869858.jpg',
-    alt: 'Jof El Tigre del Rock & Roll cantando en directo bajo luz neón roja y azul',
-    title: 'Jof · El Tigre del Rock & Roll',
-    location: 'Barcelona',
-    year: '2025',
-    cameraNote: '50mm · Contraluz rojo y cian',
-    spanClass: 'md:col-span-1',
-    aspectClass: 'aspect-[4/5]',
-  },
-  {
-    id: 'rhythm-lock',
-    src: '/src/assets/images/band_rhythm_section_1796084048567.jpg',
-    alt: 'José Gual al bajo y Quim en la batería marcando el pulso del concierto',
-    title: 'La base rítmica sin fisuras',
-    location: 'Vallès Occidental',
-    year: '2025',
-    cameraNote: '35mm · Humo y platillos',
-    spanClass: 'md:col-span-2',
-    aspectClass: 'aspect-[16/9]',
-  },
-];
+  const title = galleryTitles[imageNumber];
+  if (!title) {
+    throw new Error(`Missing gallery title for image ${imageNumber}.webp`);
+  }
+
+  return {
+    id: `legacy-${imageNumber}`,
+    src,
+    alt: galleryDescriptions[imageNumber] ?? 'Imagen del archivo de Black Star Hits',
+    title,
+    location: 'Black Star Hits',
+    year: 'Archivo',
+    cameraNote: 'Imagen del archivo de la banda',
+    spanClass:
+      index === 0
+        ? 'md:col-span-2 md:row-span-2'
+        : index % 8 === 0
+          ? 'md:col-span-2'
+          : 'md:col-span-1',
+    aspectClass:
+      index === 0
+        ? 'aspect-[16/10]'
+        : index % 5 === 0
+          ? 'aspect-[16/9]'
+          : index % 5 === 1
+            ? 'aspect-[4/5]'
+            : 'aspect-[4/3]',
+  };
+});

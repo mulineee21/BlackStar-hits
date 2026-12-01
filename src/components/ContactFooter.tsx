@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, Mail, ArrowUpRight } from 'lucide-react';
+import { Mail, ArrowUpRight, Instagram, Facebook } from 'lucide-react';
 
 export function ContactFooter() {
   const [name, setName] = useState('');
@@ -8,7 +8,6 @@ export function ContactFooter() {
   const [eventDetails, setEventDetails] = useState('');
   const [message, setMessage] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -25,7 +24,22 @@ export function ContactFooter() {
       return;
     }
 
-    setSubmitted(true);
+    const subject = 'Solicitud de contratación - Black Star Hits';
+    const body = [
+      `Nombre / Sala / Ayuntamiento: ${name.trim()}`,
+      `Correo electrónico: ${email.trim()}`,
+      `Ciudad y fecha estimada: ${eventDetails.trim() || 'No especificada'}`,
+      '',
+      'Detalles del concierto:',
+      message.trim(),
+    ].join('\n');
+
+    const mailtoUrl = [
+      'mailto:molina1967@hotmail.com',
+      `?subject=${encodeURIComponent(subject)}`,
+      `&body=${encodeURIComponent(body)}`,
+    ].join('');
+    window.location.href = mailtoUrl;
   };
 
   return (
@@ -63,33 +77,35 @@ export function ContactFooter() {
             <div className="mt-10 space-y-4">
               <div className="flex items-center gap-3 text-sm text-[#C4C4CC]">
                 <Mail className="w-4 h-4 text-[#3B82F6] shrink-0" />
-                <span>booking@blackstarhitsoficial.com</span>
+                <span>molina1967@hotmail.com</span>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-6 text-xs font-mono text-[#A1A1AA]">
                 <a
-                  href="https://linktr.ee"
+                  href="https://www.instagram.com/blackstarhits/"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#EF4444] transition-colors"
                 >
-                  <span>Linktree Oficial</span>
+                  <Instagram className="w-3.5 h-3.5" />
+                  <span>Instagram Oficial</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <a
-                  href="https://www.youtube.com"
+                  href="https://www.facebook.com/blackstarhitsoficial/"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#3B82F6] transition-colors"
                 >
-                  <span>Directos en YouTube</span>
+                  <Facebook className="w-3.5 h-3.5" />
+                  <span>Facebook Oficial</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Validated Booking Form */}
+          {/* Right Column: Contact Form */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,124 +114,94 @@ export function ContactFooter() {
             className="lg:col-span-7"
           >
             <div className="rounded-2xl bg-[#090A0F] border border-white/15 p-6 sm:p-9">
-              {submitted ? (
-                <div className="py-10 text-center space-y-4">
-                  <CheckCircle2 className="w-10 h-10 text-[#3B82F6] mx-auto" />
-                  <h3 className="font-display text-4xl font-extrabold uppercase text-[#ECECF0]">
-                    Solicitud recibida
-                  </h3>
-                  <p className="text-sm text-[#A1A1AA] max-w-md mx-auto leading-relaxed">
-                    Gracias, <span className="text-[#ECECF0] font-medium">{name}</span>. Hemos
-                    registrado tu consulta para{' '}
-                    <span className="text-[#3B82F6] font-medium">
-                      {eventDetails || 'tu próximo evento'}
-                    </span>{' '}
-                    y te responderemos muy pronto a {email}.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setEmail('');
-                      setEventDetails('');
-                      setMessage('');
-                    }}
-                    className="mt-2 inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold bg-[#10121B] text-[#ECECF0] border border-white/15 rounded-md hover:border-[#2563EB] transition-colors cursor-pointer"
-                  >
-                    Enviar otra consulta
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="booking-name"
-                        className="block text-xs font-mono text-[#A1A1AA] mb-2"
-                      >
-                        Nombre / Sala / Ayuntamiento
-                      </label>
-                      <input
-                        id="booking-name"
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Ej. Sala Rocksound o Comisión Fiestas"
-                        className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="booking-email"
-                        className="block text-xs font-mono text-[#A1A1AA] mb-2"
-                      >
-                        Correo electrónico
-                      </label>
-                      <input
-                        id="booking-email"
-                        type="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="contacto@sala.com"
-                        className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors"
-                      />
-                    </div>
-                  </div>
-
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
-                      htmlFor="booking-event"
+                      htmlFor="booking-name"
                       className="block text-xs font-mono text-[#A1A1AA] mb-2"
                     >
-                      Ciudad y fecha estimada
+                      Nombre / Sala / Ayuntamiento
                     </label>
                     <input
-                      id="booking-event"
+                      id="booking-name"
                       type="text"
-                      value={eventDetails}
-                      onChange={(e) => setEventDetails(e.target.value)}
-                      placeholder="Ej. Sabadell · Octubre 2026"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Ej. Sala Rocksound o Comisión Fiestas"
                       className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors"
                     />
                   </div>
-
                   <div>
                     <label
-                      htmlFor="booking-message"
+                      htmlFor="booking-email"
                       className="block text-xs font-mono text-[#A1A1AA] mb-2"
                     >
-                      Detalles del concierto
+                      Correo electrónico
                     </label>
-                    <textarea
-                      id="booking-message"
-                      rows={4}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Cuéntanos sobre el recinto, equipo de sonido disponible o duración deseada..."
-                      className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors resize-none"
+                    <input
+                      id="booking-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="contacto@sala.com"
+                      className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors"
                     />
                   </div>
+                </div>
 
-                  {errorMsg && (
-                    <p role="alert" className="text-xs font-medium text-[#EF4444]">
-                      {errorMsg}
-                    </p>
-                  )}
+                <div>
+                  <label
+                    htmlFor="booking-event"
+                    className="block text-xs font-mono text-[#A1A1AA] mb-2"
+                  >
+                    Ciudad y fecha estimada
+                  </label>
+                  <input
+                    id="booking-event"
+                    type="text"
+                    value={eventDetails}
+                    onChange={(e) => setEventDetails(e.target.value)}
+                    placeholder="Ej. Sabadell · Octubre 2026"
+                    className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors"
+                  />
+                </div>
 
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span className="text-xs text-[#71717A]">
-                      Respuesta habitual en menos de 48 horas.
-                    </span>
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center px-6 py-3 text-xs font-semibold bg-[#991B1B] text-white rounded-md hover:bg-[#B91C1C] neon-red-glow transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
-                    >
-                      Solicitar fecha disponible
-                    </button>
-                  </div>
-                </form>
-              )}
+                <div>
+                  <label
+                    htmlFor="booking-message"
+                    className="block text-xs font-mono text-[#A1A1AA] mb-2"
+                  >
+                    Detalles del concierto
+                  </label>
+                  <textarea
+                    id="booking-message"
+                    rows={4}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Cuéntanos sobre el recinto, equipo de sonido disponible o duración deseada..."
+                    className="w-full px-4 py-3 text-sm bg-[#040406] text-[#ECECF0] placeholder:text-[#52525B] border border-white/15 rounded-md focus:outline-none focus:border-[#2563EB] transition-colors resize-none"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <p role="alert" className="text-xs font-medium text-[#EF4444]">
+                    {errorMsg}
+                  </p>
+                )}
+
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span className="text-xs text-[#71717A]">
+                    Se abrirá tu aplicación de correo; recuerda pulsar Enviar.
+                  </span>
+                  <button
+                    type="submit"
+                    className="inline-flex items-center justify-center px-6 py-3 text-xs font-semibold bg-[#991B1B] text-white rounded-md hover:bg-[#B91C1C] neon-red-glow transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
+                  >
+                    Abrir correo para enviar
+                  </button>
+                </div>
+              </form>
             </div>
           </motion.div>
         </div>

@@ -16,6 +16,7 @@ export function Navbar() {
     { href: '#repertorio', label: 'Repertorio' },
     { href: '#conciertos', label: 'Conciertos' },
     { href: '#galeria', label: 'Galería' },
+    { href: '#merch', label: 'Merch' },
   ];
 
   const handleNavClick = (href: string) => {
@@ -44,7 +45,7 @@ export function Navbar() {
         {/* Zone 2: 4 concise single-line nav links */}
         <nav
           aria-label="Navegación principal"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A1A1AA]"
+          className="hidden md:flex items-center gap-5 text-sm font-medium text-[#A1A1AA] xl:gap-7"
         >
           {navLinks.map((link) => (
             <a
