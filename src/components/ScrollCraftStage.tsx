@@ -20,10 +20,11 @@ export function ScrollCraftStage() {
     offset: ['start start', 'end end'],
   });
 
-  // Continuous scroll-scrubbed vinyl & tonearm physics
+  // Continuous scroll-scrubbed vinyl, tonearm & deep crimson/cobalt lighting
   const vinylRotation = useTransform(scrollYProgress, [0, 1], [0, 720]);
   const tonearmAngle = useTransform(scrollYProgress, [0, 0.5, 1], [-18, -6, 4]);
-  const ambientGlowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.22, 0.42, 0.3]);
+  const redGlowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.24, 0.42, 0.3]);
+  const blueGlowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.28, 0.2, 0.44]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (latest < 0.34) {
@@ -43,7 +44,6 @@ export function ScrollCraftStage() {
     };
   }, []);
 
-  // Real Web Audio API warm rock power-chord preview
   const handlePlayRiffPreview = (track: SetlistTrack) => {
     if (playingTrack === track.number) {
       setPlayingTrack(null);
@@ -66,29 +66,27 @@ export function ScrollCraftStage() {
 
       setPlayingTrack(track.number);
 
-      // Build warm tube overdrive waveshaper
       const shaper = ctx.createWaveShaper();
       const curve = new Float32Array(256);
       for (let i = 0; i < 256; i++) {
         const x = (i * 2) / 256 - 1;
-        curve[i] = ((3 + 18) * x * 20 * (Math.PI / 180)) / (Math.PI + 18 * Math.abs(x));
+        curve[i] = ((3 + 22) * x * 20 * (Math.PI / 180)) / (Math.PI + 22 * Math.abs(x));
       }
       shaper.curve = curve;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1450, ctx.currentTime);
+      filter.frequency.setValueAtTime(1650, ctx.currentTime);
 
       const masterGain = ctx.createGain();
       masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.04);
+      masterGain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + 0.04);
       masterGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.35);
 
       shaper.connect(filter);
       filter.connect(masterGain);
       masterGain.connect(ctx.destination);
 
-      // Play root + fifth + octave power chord notes sequentially in rhythm
       const now = ctx.currentTime;
       track.riffFreqs.forEach((freq, idx) => {
         const start = now + idx * 0.26;
@@ -97,7 +95,7 @@ export function ScrollCraftStage() {
         osc1.type = 'sawtooth';
         osc2.type = 'triangle';
         osc1.frequency.setValueAtTime(freq, start);
-        osc2.frequency.setValueAtTime(freq * 1.498, start); // Fifth power chord
+        osc2.frequency.setValueAtTime(freq * 1.498, start);
 
         const noteGain = ctx.createGain();
         noteGain.gain.setValueAtTime(0.001, start);
@@ -122,7 +120,6 @@ export function ScrollCraftStage() {
     }
   };
 
-  // Allow jumping cleanly to any scroll-timeline chapter via click
   const jumpToChapter = (idx: number) => {
     setActiveChapterIdx(idx);
     if (!stageRef.current) return;
@@ -144,65 +141,75 @@ export function ScrollCraftStage() {
     <section
       id="repertorio"
       ref={stageRef}
-      className="relative bg-[#070709] text-[#F4F1EA] lg:h-[270vh] border-t border-white/10"
+      className="relative bg-[#040406] text-[#ECECF0] lg:h-[270vh] border-t border-white/10"
     >
       {/* Sticky Viewport Stage on Desktop; Flowing Stack on Mobile */}
       <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] flex items-center overflow-hidden py-16 lg:py-0">
-        {/* Scroll-reactive warm tungsten glow */}
+        {/* Scroll-reactive Deep Crimson & Cobalt Stage Glow */}
         <motion.div
           aria-hidden="true"
-          style={{ opacity: ambientGlowOpacity }}
-          className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#E87A24]/20 blur-[130px]"
+          style={{ opacity: redGlowOpacity }}
+          className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#991B1B]/25 blur-[140px]"
+        />
+        <motion.div
+          aria-hidden="true"
+          style={{ opacity: blueGlowOpacity }}
+          className="pointer-events-none absolute -right-24 top-1/3 w-[480px] h-[480px] rounded-full bg-[#1E3A8A]/28 blur-[140px]"
         />
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Scroll-Scrubbed Analog Vinyl & Tonearm */}
+          {/* Left Column: Scroll-Scrubbed Dark Crimson/Cobalt Vinyl & Tonearm */}
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="relative w-full max-w-[340px] sm:max-w-[390px] aspect-square flex items-center justify-center rounded-2xl bg-[#0D0D11] border border-white/10 p-6">
-              {/* Subtle Turntable Plinth Corner Screws */}
+            <div className="relative w-full max-w-[340px] sm:max-w-[390px] aspect-square flex items-center justify-center rounded-2xl bg-[#08090E] border border-white/15 p-6 shadow-2xl">
               <div className="relative w-full h-full flex items-center justify-center">
                 {/* Rotating Vinyl Record driven directly by scrollYProgress */}
                 <motion.div
                   style={{ rotate: vinylRotation }}
-                  className="w-[84%] h-[84%] rounded-full bg-[#09090B] border border-white/15 shadow-2xl relative flex items-center justify-center will-change-transform"
+                  className="w-[84%] h-[84%] rounded-full bg-[#050508] border border-white/15 shadow-2xl relative flex items-center justify-center will-change-transform"
                 >
-                  {/* Concentric Vinyl Grooves */}
                   <svg
                     viewBox="0 0 200 200"
                     className="w-full h-full rounded-full"
                     aria-hidden="true"
                   >
-                    <circle cx="100" cy="100" r="96" fill="#0B0B0E" />
-                    <circle cx="100" cy="100" r="88" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="0.7" fill="none" />
-                    <circle cx="100" cy="100" r="78" stroke="#FFFFFF" strokeOpacity="0.08" strokeWidth="0.7" fill="none" />
-                    <circle cx="100" cy="100" r="68" stroke="#FFFFFF" strokeOpacity="0.05" strokeWidth="0.7" fill="none" />
-                    <circle cx="100" cy="100" r="58" stroke="#FFFFFF" strokeOpacity="0.08" strokeWidth="0.7" fill="none" />
-                    <circle cx="100" cy="100" r="48" stroke="#FFFFFF" strokeOpacity="0.05" strokeWidth="0.7" fill="none" />
-                    {/* Subtle specular sheen arc */}
+                    <defs>
+                      <linearGradient id="darkRockVinylLabel" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#991B1B" />
+                        <stop offset="55%" stopColor="#4C1D95" />
+                        <stop offset="100%" stopColor="#1D4ED8" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="100" cy="100" r="96" fill="#050508" />
+                    <circle cx="100" cy="100" r="88" stroke="#FFFFFF" strokeOpacity="0.07" strokeWidth="0.7" fill="none" />
+                    <circle cx="100" cy="100" r="78" stroke="#1D4ED8" strokeOpacity="0.22" strokeWidth="0.7" fill="none" />
+                    <circle cx="100" cy="100" r="68" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="0.7" fill="none" />
+                    <circle cx="100" cy="100" r="58" stroke="#991B1B" strokeOpacity="0.24" strokeWidth="0.7" fill="none" />
+                    <circle cx="100" cy="100" r="48" stroke="#FFFFFF" strokeOpacity="0.06" strokeWidth="0.7" fill="none" />
+                    {/* Deep Crimson & Cobalt Specular Arcs */}
                     <path
                       d="M 30 60 A 82 82 0 0 1 140 28"
-                      stroke="#E87A24"
-                      strokeOpacity="0.18"
+                      stroke="#B91C1C"
+                      strokeOpacity="0.4"
                       strokeWidth="3"
                       fill="none"
                       strokeLinecap="round"
                     />
                     <path
                       d="M 170 140 A 82 82 0 0 1 60 172"
-                      stroke="#FFFFFF"
-                      strokeOpacity="0.12"
-                      strokeWidth="2"
+                      stroke="#1D4ED8"
+                      strokeOpacity="0.4"
+                      strokeWidth="3"
                       fill="none"
                       strokeLinecap="round"
                     />
-                    {/* Amber Center Label */}
-                    <circle cx="100" cy="100" r="34" fill="#E87A24" />
-                    <circle cx="100" cy="100" r="30" stroke="#070709" strokeOpacity="0.3" strokeWidth="0.8" fill="none" />
+                    {/* Dark Crimson -> Cobalt Center Label */}
+                    <circle cx="100" cy="100" r="34" fill="url(#darkRockVinylLabel)" />
+                    <circle cx="100" cy="100" r="30" stroke="#040406" strokeOpacity="0.5" strokeWidth="0.9" fill="none" />
                     <text
                       x="100"
                       y="91"
                       textAnchor="middle"
-                      fill="#070709"
+                      fill="#ECECF0"
                       fontSize="6.5"
                       fontWeight="700"
                       letterSpacing="0.8"
@@ -213,14 +220,14 @@ export function ScrollCraftStage() {
                       x="100"
                       y="114"
                       textAnchor="middle"
-                      fill="#070709"
-                      fontSize="5.2"
+                      fill="#ECECF0"
+                      fontSize="5.4"
                       fontWeight="600"
+                      opacity="0.85"
                     >
                       33 RPM · DIRECTO
                     </text>
-                    {/* Spindle Hole */}
-                    <circle cx="100" cy="100" r="4.2" fill="#070709" />
+                    <circle cx="100" cy="100" r="4.2" fill="#040406" />
                   </svg>
                 </motion.div>
 
@@ -231,10 +238,8 @@ export function ScrollCraftStage() {
                   className="absolute inset-0 pointer-events-none will-change-transform"
                 >
                   <svg viewBox="0 0 200 200" className="w-full h-full" fill="none">
-                    {/* Pivot Base */}
-                    <circle cx="170" cy="30" r="11" fill="#1C1C22" stroke="#52525B" strokeWidth="1.5" />
-                    <circle cx="170" cy="30" r="4" fill="#E87A24" />
-                    {/* Arm Tube */}
+                    <circle cx="170" cy="30" r="11" fill="#0F111A" stroke="#1D4ED8" strokeOpacity="0.8" strokeWidth="1.5" />
+                    <circle cx="170" cy="30" r="4" fill="#B91C1C" />
                     <path
                       d="M170 30 L150 96 L124 128"
                       stroke="#D4D4D8"
@@ -242,7 +247,6 @@ export function ScrollCraftStage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-                    {/* Headshell & Cartridge */}
                     <rect
                       x="114"
                       y="124"
@@ -250,7 +254,7 @@ export function ScrollCraftStage() {
                       height="6"
                       rx="1.5"
                       transform="rotate(-48 121 127)"
-                      fill="#E87A24"
+                      fill="#2563EB"
                     />
                   </svg>
                 </motion.div>
@@ -266,10 +270,10 @@ export function ScrollCraftStage() {
                     key={chap.id}
                     type="button"
                     onClick={() => jumpToChapter(idx)}
-                    className={`flex-1 py-2 px-3 rounded-md text-xs font-mono transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87A24] ${
+                    className={`flex-1 py-2 px-3 rounded-md text-xs font-mono transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                       isActive
-                        ? 'bg-[#E87A24] text-[#070709] font-semibold'
-                        : 'bg-[#121217] text-[#A1A1AA] hover:text-[#F4F1EA] border border-white/10'
+                        ? 'bg-[#991B1B] text-white font-semibold neon-red-glow'
+                        : 'bg-[#090A0F] text-[#A1A1AA] hover:text-[#3B82F6] border border-white/10'
                     }`}
                   >
                     {chap.index} · {chap.decade.split(' ')[0]}
@@ -281,7 +285,7 @@ export function ScrollCraftStage() {
 
           {/* Right Column: Active Scroll Chapter & Interactive Setlist */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <p className="font-mono text-xs sm:text-sm text-[#E87A24] tracking-wide mb-2">
+            <p className="font-mono text-xs sm:text-sm text-[#3B82F6] tracking-wide mb-2">
               02. Repertorio Interactivo · Desliza para avanzar
             </p>
 
@@ -295,12 +299,12 @@ export function ScrollCraftStage() {
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
                   <h2
-                    className="font-display font-bold tracking-tight text-[#F4F1EA] leading-[0.98] text-balance"
-                    style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.3rem)' }}
+                    className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
+                    style={{ fontSize: 'clamp(2.35rem, 4.2vw, 3.75rem)' }}
                   >
                     {currentChapter.title}
                   </h2>
-                  <span className="font-mono text-xs text-[#A1A1AA]">
+                  <span className="font-mono text-xs text-[#EF4444]">
                     {currentChapter.vinylLabel}
                   </span>
                 </div>
@@ -319,15 +323,15 @@ export function ScrollCraftStage() {
                         className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="flex items-baseline gap-4 min-w-0">
-                          <span className="font-mono text-xs text-[#E87A24] tabular-nums shrink-0">
+                          <span className="font-mono text-xs text-[#EF4444] font-semibold tabular-nums shrink-0">
                             {track.number}
                           </span>
                           <div className="min-w-0">
-                            <h3 className="font-display text-xl sm:text-2xl font-bold text-[#F4F1EA] truncate">
+                            <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#ECECF0] truncate">
                               {track.title}
                             </h3>
                             <p className="text-xs text-[#A1A1AA] flex flex-wrap items-center gap-2">
-                              <span>{track.originalArtist}</span>
+                              <span className="text-[#3B82F6]">{track.originalArtist}</span>
                               <span aria-hidden="true">·</span>
                               <span className="font-mono tabular-nums">{track.year}</span>
                               <span aria-hidden="true">·</span>
@@ -341,10 +345,10 @@ export function ScrollCraftStage() {
                         <button
                           type="button"
                           onClick={() => handlePlayRiffPreview(track)}
-                          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87A24] ${
+                          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                             isPlaying
-                              ? 'bg-[#E87A24] text-[#070709]'
-                              : 'bg-[#121217] text-[#F4F1EA] border border-white/15 hover:border-[#E87A24]'
+                              ? 'bg-[#1D4ED8] text-white neon-blue-glow'
+                              : 'bg-[#090A0F] text-[#ECECF0] border border-white/15 hover:border-[#B91C1C] hover:text-[#EF4444]'
                           }`}
                         >
                           {isPlaying ? (
@@ -354,7 +358,7 @@ export function ScrollCraftStage() {
                             </>
                           ) : (
                             <>
-                              <Play className="w-3.5 h-3.5 text-[#E87A24]" />
+                              <Play className="w-3.5 h-3.5 text-[#DC2626]" />
                               <span>Escuchar pulso</span>
                             </>
                           )}
@@ -367,9 +371,9 @@ export function ScrollCraftStage() {
             </AnimatePresence>
 
             <div className="mt-5 flex items-center gap-2 text-xs font-mono text-[#71717A]">
-              <Volume2 className="w-3.5 h-3.5 text-[#E87A24]" />
+              <Volume2 className="w-3.5 h-3.5 text-[#3B82F6]" />
               <span>
-                Pulsa «Escuchar pulso» para probar la armonía de guitarra en directo vía Web Audio.
+                Pulsa «Escuchar pulso» para probar la distorsión de guitarra en directo vía Web Audio.
               </span>
             </div>
           </div>

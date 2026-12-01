@@ -5,26 +5,26 @@ import { BAND_MEMBERS, type BandMember } from '../data/bandData';
 
 function GuitarIllustration() {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#141418] via-[#0E0E12] to-[#1A120C] p-6 relative overflow-hidden">
+    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#130408] via-[#06070B] to-[#040E22] p-6 relative overflow-hidden">
       <svg
         viewBox="0 0 240 180"
-        className="w-full max-w-[210px] text-[#E87A24] opacity-90"
+        className="w-full max-w-[215px]"
         fill="none"
         aria-hidden="true"
       >
-        <circle cx="120" cy="90" r="68" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
-        <circle cx="120" cy="90" r="46" stroke="currentColor" strokeOpacity="0.24" strokeDasharray="3 4" strokeWidth="1" />
-        {/* Stylized Electric Guitar Silhouette */}
+        <circle cx="120" cy="90" r="68" stroke="#1D4ED8" strokeOpacity="0.35" strokeWidth="1" />
+        <circle cx="120" cy="90" r="46" stroke="#991B1B" strokeOpacity="0.45" strokeDasharray="3 4" strokeWidth="1" />
+        {/* Deep Crimson & Cobalt electric guitar silhouette */}
         <path
           d="M72 132c-10 8-22 3-26-7-5-11 2-24 13-29 8-4 14-12 13-20-1-9 5-16 14-16 6 0 11 4 14 9l52-52 8 8-52 52c5 3 9 8 9 14 0 9-7 15-16 14-8-1-16 5-20 13-2 6-5 11-9 14z"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          fill="currentColor"
-          fillOpacity="0.08"
+          stroke="#2563EB"
+          strokeWidth="2"
+          fill="#991B1B"
+          fillOpacity="0.18"
         />
-        <rect x="65" y="99" width="14" height="7" rx="1.5" transform="rotate(-45 65 99)" stroke="#F4F1EA" strokeWidth="1.2" />
-        <rect x="78" y="86" width="14" height="7" rx="1.5" transform="rotate(-45 78 86)" stroke="#F4F1EA" strokeWidth="1.2" />
-        <line x1="151" y1="21" x2="163" y2="33" stroke="#F4F1EA" strokeWidth="1.5" />
+        <rect x="65" y="99" width="14" height="7" rx="1.5" transform="rotate(-45 65 99)" stroke="#DC2626" strokeWidth="1.4" />
+        <rect x="78" y="86" width="14" height="7" rx="1.5" transform="rotate(-45 78 86)" stroke="#DC2626" strokeWidth="1.4" />
+        <line x1="151" y1="21" x2="163" y2="33" stroke="#3B82F6" strokeWidth="1.8" />
       </svg>
     </div>
   );
@@ -32,25 +32,22 @@ function GuitarIllustration() {
 
 function DrumsIllustration() {
   return (
-    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#141418] via-[#0E0E12] to-[#1A120C] p-6 relative overflow-hidden">
+    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#040E22] via-[#06070B] to-[#130408] p-6 relative overflow-hidden">
       <svg
         viewBox="0 0 240 180"
-        className="w-full max-w-[210px] text-[#E87A24] opacity-90"
+        className="w-full max-w-[215px]"
         fill="none"
         aria-hidden="true"
       >
-        {/* Bass Drum & Cymbals */}
-        <circle cx="120" cy="108" r="44" stroke="currentColor" strokeWidth="2" fill="currentColor" fillOpacity="0.08" />
-        <circle cx="120" cy="108" r="34" stroke="#F4F1EA" strokeOpacity="0.35" strokeWidth="1" />
-        <circle cx="120" cy="108" r="7" fill="currentColor" />
-        {/* Hi-hat & Crash Cymbals */}
-        <ellipse cx="62" cy="64" rx="28" ry="6" stroke="#F4F1EA" strokeWidth="1.5" />
-        <ellipse cx="178" cy="58" rx="32" ry="7" stroke="currentColor" strokeWidth="1.75" />
-        <line x1="62" y1="64" x2="62" y2="152" stroke="#F4F1EA" strokeOpacity="0.5" strokeWidth="1.5" />
-        <line x1="178" y1="58" x2="178" y2="152" stroke="#F4F1EA" strokeOpacity="0.5" strokeWidth="1.5" />
-        {/* Drumsticks */}
-        <line x1="92" y1="36" x2="136" y2="66" stroke="#F4F1EA" strokeWidth="1.8" strokeLinecap="round" />
-        <line x1="148" y1="36" x2="104" y2="66" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="120" cy="108" r="44" stroke="#B91C1C" strokeWidth="2.2" fill="#991B1B" fillOpacity="0.14" />
+        <circle cx="120" cy="108" r="34" stroke="#2563EB" strokeOpacity="0.65" strokeWidth="1.2" />
+        <circle cx="120" cy="108" r="7" fill="#2563EB" />
+        <ellipse cx="62" cy="64" rx="28" ry="6" stroke="#2563EB" strokeWidth="1.75" />
+        <ellipse cx="178" cy="58" rx="32" ry="7" stroke="#B91C1C" strokeWidth="1.85" />
+        <line x1="62" y1="64" x2="62" y2="152" stroke="#ECECF0" strokeOpacity="0.4" strokeWidth="1.5" />
+        <line x1="178" y1="58" x2="178" y2="152" stroke="#ECECF0" strokeOpacity="0.4" strokeWidth="1.5" />
+        <line x1="92" y1="36" x2="136" y2="66" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" />
+        <line x1="148" y1="36" x2="104" y2="66" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" />
       </svg>
     </div>
   );
@@ -72,7 +69,7 @@ export function BandSection() {
   const others = BAND_MEMBERS.slice(1);
 
   return (
-    <section id="la-banda" className="relative bg-[#070709] text-[#F4F1EA] py-24 sm:py-32">
+    <section id="la-banda" className="relative bg-[#040406] text-[#ECECF0] py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Editorial Section Header */}
         <motion.div
@@ -83,19 +80,19 @@ export function BandSection() {
           className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-12 border-b border-white/10"
         >
           <div>
-            <p className="font-mono text-xs sm:text-sm text-[#E87A24] tracking-wide mb-3">
+            <p className="font-mono text-xs sm:text-sm text-[#3B82F6] tracking-wide mb-3">
               01. La Formación Oficial
             </p>
             <h2
-              className="font-display font-bold tracking-tight text-[#F4F1EA] leading-[0.98] text-balance"
-              style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)' }}
+              className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
+              style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}
             >
-              Cinco veteranos unidos por el sonido de los 70 y 80.
+              Cinco veteranos unidos por el <span className="text-[#DC2626]">alto voltaje</span>.
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#A1A1AA] max-w-md leading-relaxed">
-            Sin pistas pregrabadas ni artificios. Pulsa sobre cualquier integrante para conocer su
-            equipo de directo, trayectoria e influencias.
+            Sin pistas pregrabadas ni artificios. Pulsa sobre cualquier integrante para descubrir su
+            equipo de escenario, historia e influencias.
           </p>
         </motion.div>
 
@@ -109,42 +106,42 @@ export function BandSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 group text-left relative rounded-xl overflow-hidden bg-[#101014] border border-white/10 hover:border-[#E87A24]/60 transition-colors duration-200 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87A24]"
+            className="lg:col-span-5 group text-left relative rounded-xl overflow-hidden bg-[#090A0F] border border-white/10 hover:border-[#B91C1C] transition-colors duration-200 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#141418]">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0C0D14]">
               {jof.image && !failedImages[jof.id] ? (
                 <img
                   src={jof.image}
                   alt={jof.imageAlt || jof.name}
                   referrerPolicy="no-referrer"
                   onError={() => setFailedImages((p) => ({ ...p, [jof.id]: true }))}
-                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="w-full h-full object-cover object-top brightness-[0.88] contrast-[1.08] transition-transform duration-500 ease-out group-hover:scale-105"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1C1612] to-[#0E0E12]">
-                  <Music2 className="w-12 h-12 text-[#E87A24]/60" />
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1A0408] to-[#040E22]">
+                  <Music2 className="w-12 h-12 text-[#B91C1C]/80" />
                 </div>
               )}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#101014] via-[#101014]/25 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-[#090A0F]/30 to-transparent"
               />
             </div>
 
             <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-xs text-[#E87A24]">
+                  <span className="font-mono text-xs text-[#EF4444]">
                     {jof.role} · «{jof.alias}»
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#E87A24] transition-colors shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#3B82F6] transition-colors shrink-0" />
                 </div>
-                <h3 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]">
+                <h3 className="mt-2 font-display text-4xl sm:text-5xl font-extrabold uppercase text-[#ECECF0]">
                   {jof.name}
                 </h3>
                 <p className="mt-3 text-sm text-[#A1A1AA] leading-relaxed">{jof.bio}</p>
               </div>
-              <p className="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-[#D4D4D8]">
+              <p className="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-[#3B82F6]">
                 {jof.influences}
               </p>
             </div>
@@ -152,63 +149,74 @@ export function BandSection() {
 
           {/* Right 7 columns: 2x2 Grid for Vicente, Antonio, José Gual & Quim */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {others.map((member, index) => (
-              <motion.button
-                key={member.id}
-                type="button"
-                onClick={() => setSelectedMember(member)}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.55,
-                  delay: index * 0.08,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="group text-left rounded-xl overflow-hidden bg-[#101014] border border-white/10 hover:border-[#E87A24]/60 transition-colors duration-200 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E87A24]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141418]">
-                  {member.visualType === 'photo' && member.image && !failedImages[member.id] ? (
-                    <img
-                      src={member.image}
-                      alt={member.imageAlt || member.name}
-                      referrerPolicy="no-referrer"
-                      onError={() => setFailedImages((p) => ({ ...p, [member.id]: true }))}
-                      className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+            {others.map((member, index) => {
+              const isBlue = member.accentColor === '#1D4ED8';
+              return (
+                <motion.button
+                  key={member.id}
+                  type="button"
+                  onClick={() => setSelectedMember(member)}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: index * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className={`group text-left rounded-xl overflow-hidden bg-[#090A0F] border border-white/10 transition-colors duration-200 flex flex-col cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+                    isBlue
+                      ? 'hover:border-[#1D4ED8] focus-visible:ring-[#2563EB]'
+                      : 'hover:border-[#B91C1C] focus-visible:ring-[#DC2626]'
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0C0D14]">
+                    {member.visualType === 'photo' && member.image && !failedImages[member.id] ? (
+                      <img
+                        src={member.image}
+                        alt={member.imageAlt || member.name}
+                        referrerPolicy="no-referrer"
+                        onError={() => setFailedImages((p) => ({ ...p, [member.id]: true }))}
+                        className="w-full h-full object-cover object-center brightness-[0.88] contrast-[1.08] transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : member.visualType === 'guitar-svg' ? (
+                      <GuitarIllustration />
+                    ) : (
+                      <DrumsIllustration />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#090A0F] via-transparent to-transparent opacity-85"
                     />
-                  ) : member.visualType === 'guitar-svg' ? (
-                    <GuitarIllustration />
-                  ) : (
-                    <DrumsIllustration />
-                  )}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#101014] via-transparent to-transparent opacity-80"
-                  />
-                </div>
+                  </div>
 
-                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-[#E87A24] truncate">
-                        {member.role}
-                      </span>
-                      <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#E87A24] transition-colors shrink-0" />
+                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`font-mono text-xs truncate ${
+                            isBlue ? 'text-[#3B82F6]' : 'text-[#EF4444]'
+                          }`}
+                        >
+                          {member.role}
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#ECECF0] transition-colors shrink-0" />
+                      </div>
+                      <h3 className="mt-1.5 font-display text-3xl font-extrabold uppercase text-[#ECECF0]">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 text-xs text-[#71717A]">{member.eraNote}</p>
+                      <p className="mt-3 text-sm text-[#A1A1AA] leading-relaxed line-clamp-3">
+                        {member.bio}
+                      </p>
                     </div>
-                    <h3 className="mt-1.5 font-display text-2xl font-bold text-[#F4F1EA]">
-                      {member.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-[#71717A]">{member.eraNote}</p>
-                    <p className="mt-3 text-sm text-[#A1A1AA] leading-relaxed line-clamp-3">
-                      {member.bio}
+                    <p className="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-[#C4C4CC] truncate">
+                      {member.influences}
                     </p>
                   </div>
-                  <p className="mt-4 pt-3 border-t border-white/10 font-mono text-[11px] text-[#D4D4D8] truncate">
-                    {member.influences}
-                  </p>
-                </div>
-              </motion.button>
-            ))}
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -222,7 +230,7 @@ export function BandSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedMember(null)}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="member-modal-title"
@@ -233,17 +241,17 @@ export function BandSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl bg-[#101014] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+              className="w-full max-w-xl bg-[#090A0F] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
-                <span className="font-mono text-xs text-[#E87A24]">
+                <span className="font-mono text-xs text-[#3B82F6]">
                   Ficha de escenario · Black Star Hits
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedMember(null)}
                   aria-label="Cerrar ficha"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#A1A1AA] hover:text-[#F4F1EA] hover:bg-white/5 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#A1A1AA] hover:text-[#ECECF0] hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -254,17 +262,17 @@ export function BandSection() {
                   <p className="font-mono text-xs text-[#A1A1AA]">{selectedMember.eraNote}</p>
                   <h3
                     id="member-modal-title"
-                    className="mt-1 font-display text-3xl sm:text-4xl font-bold text-[#F4F1EA]"
+                    className="mt-1 font-display text-4xl sm:text-5xl font-extrabold uppercase text-[#ECECF0]"
                   >
                     {selectedMember.name}
                     {selectedMember.alias ? (
-                      <span className="text-[#E87A24]"> · «{selectedMember.alias}»</span>
+                      <span className="text-[#DC2626]"> · «{selectedMember.alias}»</span>
                     ) : null}
                   </h3>
-                  <p className="mt-1 text-sm font-medium text-[#E87A24]">{selectedMember.role}</p>
+                  <p className="mt-1 text-sm font-medium text-[#3B82F6]">{selectedMember.role}</p>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#C4C4CC] leading-relaxed">
                   {selectedMember.bio}
                 </p>
 
@@ -276,9 +284,9 @@ export function BandSection() {
                     {selectedMember.gear.map((item) => (
                       <li
                         key={item}
-                        className="flex items-center gap-2.5 text-sm text-[#F4F1EA]"
+                        className="flex items-center gap-2.5 text-sm text-[#ECECF0]"
                       >
-                        <Disc3 className="w-3.5 h-3.5 text-[#E87A24] shrink-0" />
+                        <Disc3 className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -287,7 +295,7 @@ export function BandSection() {
 
                 <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="font-mono text-xs text-[#A1A1AA]">Referencias sonoras</span>
-                  <span className="font-mono text-xs text-[#F4F1EA]">
+                  <span className="font-mono text-xs text-[#3B82F6]">
                     {selectedMember.influences}
                   </span>
                 </div>

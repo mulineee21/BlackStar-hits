@@ -10,7 +10,7 @@ import { ContactFooter } from './components/ContactFooter';
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#070709] text-[#F4F1EA] relative">
+      <div className="min-h-screen bg-[#040406] text-[#ECECF0] relative">
         <Navbar />
         <main>
           <HeroSection />

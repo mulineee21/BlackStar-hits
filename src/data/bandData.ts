@@ -61,7 +61,7 @@ export interface GalleryItem {
   aspectClass: string;
 }
 
-export const HERO_IMAGE = '/src/assets/images/hero_concert_stage_1796084045676.jpg';
+export const HERO_IMAGE = '/src/assets/images/hero_neon_rock_stage_1796146869787.jpg';
 
 export const BAND_MEMBERS: BandMember[] = [
   {
@@ -73,9 +73,9 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'La garganta y el nervio de Black Star Hits. Con un registro rasgado heredado del hard rock británico de los setenta, Jof convierte cada sala en un estadio desde el primer acorde.',
     gear: ['Shure 55SH Series II Chrome', 'In-Ear Monitor Analógico', 'Pedal Preamp Vocal a Válvulas'],
     influences: 'Robert Plant · Bon Scott · Klaus Meine',
-    image: '/src/assets/images/band_vocalist_jof_1796084046518.jpg',
-    imageAlt: 'Jof cantando con micrófono cromado bajo foco ámbar en directo',
-    accentColor: '#E87A24',
+    image: '/src/assets/images/vocalist_neon_stage_1796146869858.jpg',
+    imageAlt: 'Jof cantando con micrófono cromado bajo luces neón rojo y azul en directo',
+    accentColor: '#B91C1C',
     visualType: 'photo',
   },
   {
@@ -84,11 +84,11 @@ export const BAND_MEMBERS: BandMember[] = [
     role: 'Guitarra y Coros',
     eraNote: 'Miembro Fundador · Riffs y Armonías',
     bio: 'Arquitecto fundacional del sonido Black Star Hits. Sus riffs gruesos y afinaciones clásicas sostienen la columna vertebral de la banda con fidelidad absoluta al timbre valvular.',
-    gear: ['Gibson Les Paul Standard Sunburst', 'Cabezal Marshall JCM800 100W', 'Overdrive Clásico Analógico'],
+    gear: ['Gibson Les Paul Standard Black/Sunburst', 'Cabezal Marshall JCM800 100W', 'Overdrive Clásico Analógico'],
     influences: 'Jimmy Page · Tony Iommi · Malcolm Young',
-    image: '/src/assets/images/band_guitarist_duo_1796084047140.jpg',
-    imageAlt: 'Vicente y Antonio tocando guitarras eléctricas frente a amplificadores Marshall',
-    accentColor: '#E87A24',
+    image: '/src/assets/images/guitars_neon_stage_1796146871944.jpg',
+    imageAlt: 'Vicente y Antonio tocando guitarras eléctricas bajo focos rojo neón y azul eléctrico',
+    accentColor: '#1D4ED8',
     visualType: 'photo',
   },
   {
@@ -99,7 +99,7 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'Precisión melódica y ataque incisivo en los solos. Forma junto a Vicente un muro de guitarras dobladas al estilo clásico de los ochenta, sumando potencia en los coros de estadio.',
     gear: ['Fender Stratocaster Vintage Black', 'Amplificador Fender Deluxe Reverb', 'Delay Analógico & Wah CryBaby'],
     influences: 'Ritchie Blackmore · Ace Frehley · Rudolf Schenker',
-    accentColor: '#E87A24',
+    accentColor: '#1D4ED8',
     visualType: 'guitar-svg',
   },
   {
@@ -112,7 +112,7 @@ export const BAND_MEMBERS: BandMember[] = [
     influences: 'John Paul Jones · Geezer Butler · Cliff Williams',
     image: '/src/assets/images/band_rhythm_section_1796084048567.jpg',
     imageAlt: 'José Gual al bajo y Quim a la batería durante un concierto nocturno',
-    accentColor: '#E87A24',
+    accentColor: '#B91C1C',
     visualType: 'photo',
   },
   {
@@ -123,7 +123,7 @@ export const BAND_MEMBERS: BandMember[] = [
     bio: 'Pulso implacable y dinámica de rock clásico. Cada golpe de caja y platillo marca el compás exacto entre el groove pesado de los setenta y la contundencia del heavy ochentero.',
     gear: ['Batería Ludwig Vintage Maple', 'Platos Zildjian Avedis Series', 'Caja Latón Martillado 14x6.5'],
     influences: 'John Bonham · Phil Rudd · Cozy Powell',
-    accentColor: '#E87A24',
+    accentColor: '#00D2FF',
     visualType: 'drums-svg',
   },
 ];
@@ -310,30 +310,19 @@ export const TOUR_DATES: TourDate[] = [
 export const GALLERY_PHOTOS: GalleryItem[] = [
   {
     id: 'crowd-bcn',
-    src: '/src/assets/images/gallery_crowd_barcelona_1796084048373.jpg',
-    alt: 'Vista desde el escenario hacia el público entregado en Barcelona',
+    src: '/src/assets/images/crowd_neon_arena_1796146871426.jpg',
+    alt: 'Vista desde el escenario hacia el público bajo focos rojo neón y azul eléctrico en Barcelona',
     title: 'Desde el escenario hacia la pista',
     location: 'Barcelona',
     year: '2025',
-    cameraNote: '35mm · f/2.0 · Luz de sala ámbar',
+    cameraNote: '35mm · f/2.0 · Trusses neón rojo y azul',
     spanClass: 'md:col-span-2 md:row-span-2',
     aspectClass: 'aspect-[16/10]',
   },
   {
-    id: 'gear-amp',
-    src: '/src/assets/images/gallery_gear_closeup_1796084048506.jpg',
-    alt: 'Guitarra eléctrica Les Paul Sunburst apoyada en amplificador valvular y pedales',
-    title: 'Válvulas calientes antes de salir',
-    location: 'Calella · Prueba de sonido',
-    year: '2025',
-    cameraNote: '50mm · Tungsteno directo',
-    spanClass: 'md:col-span-1',
-    aspectClass: 'aspect-[4/3]',
-  },
-  {
     id: 'guitar-duel',
-    src: '/src/assets/images/band_guitarist_duo_1796084047140.jpg',
-    alt: 'Vicente y Antonio en duelo de guitarras frente a pantallas Marshall',
+    src: '/src/assets/images/guitars_neon_stage_1796146871944.jpg',
+    alt: 'Vicente y Antonio en duelo de guitarras frente a pantallas Marshall bajo luz roja y azul neón',
     title: 'Duelo de guitarras dobladas',
     location: 'Sabadell · SAM Fest',
     year: '2025',
@@ -342,13 +331,24 @@ export const GALLERY_PHOTOS: GalleryItem[] = [
     aspectClass: 'aspect-[4/3]',
   },
   {
+    id: 'gear-amp',
+    src: '/src/assets/images/gallery_gear_closeup_1796084048506.jpg',
+    alt: 'Guitarra eléctrica Les Paul Sunburst apoyada en amplificador valvular y pedales',
+    title: 'Válvulas calientes antes de salir',
+    location: 'Calella · Prueba de sonido',
+    year: '2025',
+    cameraNote: '50mm · Tungsteno y pedales',
+    spanClass: 'md:col-span-1',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
     id: 'jof-vocals',
-    src: '/src/assets/images/band_vocalist_jof_1796084046518.jpg',
-    alt: 'Jof El Tigre del Rock & Roll cantando en directo',
+    src: '/src/assets/images/vocalist_neon_stage_1796146869858.jpg',
+    alt: 'Jof El Tigre del Rock & Roll cantando en directo bajo luz neón roja y azul',
     title: 'Jof · El Tigre del Rock & Roll',
     location: 'Barcelona',
     year: '2025',
-    cameraNote: '50mm · Contraluz dorado',
+    cameraNote: '50mm · Contraluz rojo y cian',
     spanClass: 'md:col-span-1',
     aspectClass: 'aspect-[4/5]',
   },

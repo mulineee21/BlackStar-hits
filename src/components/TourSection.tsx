@@ -37,29 +37,29 @@ export function TourSection() {
     <section
       id="conciertos"
       ref={sectionRef}
-      className="relative bg-[#F3EFE6] text-[#111113] py-24 sm:py-32 overflow-hidden"
+      className="relative bg-[#05070D] text-[#ECECF0] py-24 sm:py-32 overflow-hidden border-t border-white/10"
     >
-      {/* Scroll-driven typographic tour ribbon (Shifting Color Ground transition) */}
-      <div className="border-y border-[#111113]/15 py-3 mb-16 overflow-hidden">
+      {/* Scroll-driven dark crimson & cobalt tour ribbon */}
+      <div className="border-y border-white/10 bg-[#040406] py-3 mb-16 overflow-hidden">
         <motion.div
           style={{ x: marqueeX }}
-          className="flex items-center gap-8 whitespace-nowrap font-mono text-xs sm:text-sm tracking-wide text-[#52525B] will-change-transform"
+          className="flex items-center gap-8 whitespace-nowrap font-mono text-xs sm:text-sm tracking-wide text-[#A1A1AA] will-change-transform"
         >
-          <span>Sabadell · SAM Fest</span>
+          <span className="text-[#EF4444]">Sabadell · SAM Fest</span>
           <span aria-hidden="true">/</span>
-          <span>Calella · Bar Ingeni</span>
+          <span className="text-[#3B82F6]">Calella · Bar Ingeni</span>
           <span aria-hidden="true">/</span>
-          <span>Barcelona · Poblenou</span>
+          <span className="text-[#EF4444]">Barcelona · Poblenou</span>
           <span aria-hidden="true">/</span>
-          <span>Terrassa · Parc Vallparadís</span>
+          <span className="text-[#3B82F6]">Terrassa · Parc Vallparadís</span>
           <span aria-hidden="true">/</span>
           <span>Rock &amp; Heavy Clásico en Directo</span>
           <span aria-hidden="true">/</span>
-          <span>Sabadell · SAM Fest</span>
+          <span className="text-[#EF4444]">Sabadell · SAM Fest</span>
           <span aria-hidden="true">/</span>
-          <span>Calella · Bar Ingeni</span>
+          <span className="text-[#3B82F6]">Calella · Bar Ingeni</span>
           <span aria-hidden="true">/</span>
-          <span>Barcelona · Poblenou</span>
+          <span className="text-[#EF4444]">Barcelona · Poblenou</span>
         </motion.div>
       </div>
 
@@ -70,17 +70,17 @@ export function TourSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#111113]/15"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-white/10"
         >
           <div>
-            <p className="font-mono text-xs sm:text-sm text-[#C2410C] font-medium tracking-wide mb-3">
+            <p className="font-mono text-xs sm:text-sm text-[#EF4444] font-medium tracking-wide mb-3">
               03. Agenda de Directos
             </p>
             <h2
-              className="font-display font-bold tracking-tight text-[#111113] leading-[0.98] text-balance"
-              style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)' }}
+              className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
+              style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}
             >
-              Próximos conciertos en Cataluña.
+              Próximas descargas en <span className="text-[#2563EB]">Cataluña</span>.
             </h2>
           </div>
 
@@ -88,7 +88,7 @@ export function TourSection() {
           <div
             role="group"
             aria-label="Filtrar conciertos por ciudad"
-            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#E6E0D3] rounded-lg"
+            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#090C16] border border-white/10 rounded-lg"
           >
             {cities.map((city) => {
               const isActive = cityFilter === city;
@@ -97,10 +97,10 @@ export function TourSection() {
                   key={city}
                   type="button"
                   onClick={() => setCityFilter(city)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
                     isActive
-                      ? 'bg-[#111113] text-[#F3EFE6] shadow-sm'
-                      : 'text-[#3F3F46] hover:text-[#111113]'
+                      ? 'bg-[#1D4ED8] text-white font-semibold'
+                      : 'text-[#A1A1AA] hover:text-[#ECECF0]'
                   }`}
                 >
                   {city}
@@ -111,7 +111,7 @@ export function TourSection() {
         </motion.div>
 
         {/* Concert Rows */}
-        <div className="divide-y divide-[#111113]/15 border-b border-[#111113]/15">
+        <div className="divide-y divide-white/10 border-b border-white/10">
           {filteredDates.map((concert, idx) => (
             <motion.article
               key={concert.id}
@@ -127,29 +127,29 @@ export function TourSection() {
             >
               {/* Tabular Date Column */}
               <div className="md:col-span-3 flex items-baseline gap-3">
-                <span className="font-display text-4xl sm:text-5xl font-bold text-[#111113] tabular-nums leading-none">
+                <span className="font-display text-5xl sm:text-6xl font-extrabold text-[#DC2626] tabular-nums leading-none">
                   {concert.day}
                 </span>
-                <div className="font-mono text-xs text-[#52525B] tabular-nums">
-                  <p className="font-semibold text-[#C2410C]">{concert.month} {concert.year}</p>
-                  <p>{concert.time} h</p>
+                <div className="font-mono text-xs text-[#A1A1AA] tabular-nums">
+                  <p className="font-semibold text-[#ECECF0]">{concert.month} {concert.year}</p>
+                  <p className="text-[#3B82F6]">{concert.time} h</p>
                 </div>
               </div>
 
               {/* Venue & Unboxed Metadata */}
               <div className="md:col-span-6">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111113]">
+                <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase text-[#ECECF0]">
                   {concert.venue}
                 </h3>
-                <p className="mt-1 text-sm sm:text-base font-medium text-[#27272A]">
+                <p className="mt-1 text-sm sm:text-base font-medium text-[#C4C4CC]">
                   {concert.eventTitle}
                 </p>
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-[#52525B]">
-                  <span>{concert.city}</span>
+                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs font-mono text-[#A1A1AA]">
+                  <span className="text-[#3B82F6]">{concert.city}</span>
                   <span aria-hidden="true">·</span>
                   <span>{concert.format}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#C2410C] font-medium">{concert.access}</span>
+                  <span className="text-[#EF4444] font-medium">{concert.access}</span>
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export function TourSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedConcert(concert)}
-                  className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold bg-[#111113] text-[#F3EFE6] rounded-md hover:bg-[#C2410C] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
+                  className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold border border-[#1D4ED8] text-[#ECECF0] bg-[#1E3A8A]/35 rounded-md hover:bg-[#1D4ED8] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]"
                 >
                   Detalles de la sala
                 </button>
@@ -177,7 +177,7 @@ export function TourSection() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedConcert(null)}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
             role="dialog"
             aria-modal="true"
             aria-labelledby="concert-modal-title"
@@ -188,17 +188,17 @@ export function TourSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-[#F3EFE6] text-[#111113] border border-[#111113]/20 rounded-2xl overflow-hidden shadow-2xl"
+              className="w-full max-w-lg bg-[#080B14] text-[#ECECF0] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#111113]/15">
-                <span className="font-mono text-xs text-[#C2410C] font-medium tabular-nums">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <span className="font-mono text-xs text-[#EF4444] font-medium tabular-nums">
                   {selectedConcert.day} {selectedConcert.month} {selectedConcert.year} · {selectedConcert.city}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedConcert(null)}
                   aria-label="Cerrar detalles"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#52525B] hover:text-[#111113] hover:bg-[#111113]/5 transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#A1A1AA] hover:text-[#ECECF0] hover:bg-white/5 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -208,28 +208,28 @@ export function TourSection() {
                 <div>
                   <h3
                     id="concert-modal-title"
-                    className="font-display text-3xl font-bold text-[#111113]"
+                    className="font-display text-3xl sm:text-4xl font-extrabold uppercase text-[#ECECF0]"
                   >
                     {selectedConcert.venue}
                   </h3>
-                  <p className="mt-1 text-base font-medium text-[#3F3F46]">
+                  <p className="mt-1 text-base font-medium text-[#3B82F6]">
                     {selectedConcert.eventTitle}
                   </p>
                 </div>
 
-                <p className="text-sm text-[#3F3F46] leading-relaxed">{selectedConcert.notes}</p>
+                <p className="text-sm text-[#C4C4CC] leading-relaxed">{selectedConcert.notes}</p>
 
-                <div className="pt-4 border-t border-[#111113]/15 space-y-3 text-sm">
+                <div className="pt-4 border-t border-white/10 space-y-3 text-sm">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-4 h-4 text-[#C2410C] mt-0.5 shrink-0" />
+                    <MapPin className="w-4 h-4 text-[#DC2626] mt-0.5 shrink-0" />
                     <span>{selectedConcert.address}</span>
                   </div>
                   <div className="flex items-center gap-3 tabular-nums">
-                    <Clock className="w-4 h-4 text-[#C2410C] shrink-0" />
+                    <Clock className="w-4 h-4 text-[#3B82F6] shrink-0" />
                     <span>Inicio del concierto: {selectedConcert.time} h</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <Ticket className="w-4 h-4 text-[#C2410C] shrink-0" />
+                    <Ticket className="w-4 h-4 text-[#DC2626] shrink-0" />
                     <span>{selectedConcert.access} · {selectedConcert.format}</span>
                   </div>
                 </div>
@@ -238,14 +238,14 @@ export function TourSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedConcert(null)}
-                    className="px-4 py-2 text-xs font-medium text-[#3F3F46] hover:text-[#111113] cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-[#A1A1AA] hover:text-[#ECECF0] cursor-pointer"
                   >
                     Cerrar
                   </button>
                   <a
                     href="#contratacion"
                     onClick={() => setSelectedConcert(null)}
-                    className="px-5 py-2.5 text-xs font-semibold bg-[#111113] text-[#F3EFE6] rounded-md hover:bg-[#C2410C] transition-colors whitespace-nowrap"
+                    className="px-5 py-2.5 text-xs font-semibold bg-[#991B1B] text-white rounded-md hover:bg-[#B91C1C] transition-colors whitespace-nowrap"
                   >
                     Consultar lista o reservas
                   </a>
