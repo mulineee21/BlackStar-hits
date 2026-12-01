@@ -253,7 +253,7 @@ export function BandSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl bg-[#090A0F] border border-white/15 rounded-2xl overflow-hidden shadow-2xl"
+              className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#090A0F] border border-white/15 rounded-2xl shadow-2xl"
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
                 <span className="font-mono text-xs text-[#3B82F6]">
@@ -269,47 +269,74 @@ export function BandSection() {
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-6">
-                <div>
-                  <p className="font-mono text-xs text-[#A1A1AA]">{selectedMember.eraNote}</p>
-                  <h3
-                    id="member-modal-title"
-                    className="mt-1 font-display text-4xl sm:text-5xl font-extrabold uppercase text-[#ECECF0]"
-                  >
-                    {selectedMember.name}
-                    {selectedMember.alias ? (
-                      <span className="text-[#DC2626]"> · «{selectedMember.alias}»</span>
-                    ) : null}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-[#3B82F6]">{selectedMember.role}</p>
-                </div>
+              <div className="grid gap-6 p-5 sm:grid-cols-2 sm:p-8">
+                <figure className="relative aspect-[4/5] max-h-[60vh] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0C0D14]">
+                  {selectedMember.image && !failedImages[selectedMember.id] ? (
+                    <img
+                      src={getSiteAssetUrl(selectedMember.image)}
+                      alt={selectedMember.imageAlt || selectedMember.name}
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedImages((current) => ({
+                          ...current,
+                          [selectedMember.id]: true,
+                        }))
+                      }
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : selectedMember.visualType === 'guitar-svg' ? (
+                    <GuitarIllustration />
+                  ) : selectedMember.visualType === 'drums-svg' ? (
+                    <DrumsIllustration />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1A0408] to-[#040E22]">
+                      <Music2 className="h-12 w-12 text-[#3B82F6]/80" aria-hidden="true" />
+                    </div>
+                  )}
+                </figure>
 
-                <p className="text-sm sm:text-base text-[#C4C4CC] leading-relaxed">
-                  {selectedMember.bio}
-                </p>
+                <div className="space-y-6">
+                  <div>
+                    <p className="font-mono text-xs text-[#A1A1AA]">{selectedMember.eraNote}</p>
+                    <h3
+                      id="member-modal-title"
+                      className="mt-1 font-display text-4xl sm:text-5xl font-extrabold uppercase text-[#ECECF0]"
+                    >
+                      {selectedMember.name}
+                      {selectedMember.alias ? (
+                        <span className="text-[#DC2626]"> · «{selectedMember.alias}»</span>
+                      ) : null}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#3B82F6]">{selectedMember.role}</p>
+                  </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <p className="font-mono text-xs text-[#A1A1AA] mb-3">
-                    Equipo habitual en directo
+                  <p className="text-sm sm:text-base text-[#C4C4CC] leading-relaxed">
+                    {selectedMember.bio}
                   </p>
-                  <ul className="space-y-2">
-                    {selectedMember.gear.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2.5 text-sm text-[#ECECF0]"
-                      >
-                        <Disc3 className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-[#A1A1AA]">Referencias sonoras</span>
-                  <span className="font-mono text-xs text-[#3B82F6]">
-                    {selectedMember.influences}
-                  </span>
+                  <div className="pt-4 border-t border-white/10">
+                    <p className="font-mono text-xs text-[#A1A1AA] mb-3">
+                      Equipo habitual en directo
+                    </p>
+                    <ul className="space-y-2">
+                      {selectedMember.gear.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-2.5 text-sm text-[#ECECF0]"
+                        >
+                          <Disc3 className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="font-mono text-xs text-[#A1A1AA]">Referencias sonoras</span>
+                    <span className="font-mono text-xs text-[#3B82F6]">
+                      {selectedMember.influences}
+                    </span>
+                  </div>
                 </div>
               </div>
             </motion.div>
