@@ -16,8 +16,14 @@ try {
   $null = Invoke-WebRequest -Uri "$appUrl/api/admin/session" -UseBasicParsing -TimeoutSec 2
   $serverReady = $true
 } catch {
-  $node = Get-Command node.exe -ErrorAction SilentlyContinue
-  if (-not $node) {
+  $nodeExecutable = (Get-Command node.exe -ErrorAction SilentlyContinue).Source
+  if (-not $nodeExecutable) {
+    $standardNodePath = Join-Path $env:ProgramFiles 'nodejs\node.exe'
+    if (Test-Path -LiteralPath $standardNodePath) {
+      $nodeExecutable = $standardNodePath
+    }
+  }
+  if (-not $nodeExecutable) {
     throw 'No se encontró Node.js. Vuelve a ejecutar el instalador.'
   }
 
@@ -36,7 +42,7 @@ try {
     'server/index.ts'
   )
   Start-Process `
-    -FilePath $node.Source `
+    -FilePath $nodeExecutable `
     -ArgumentList $arguments `
     -WorkingDirectory $installDirectory `
     -WindowStyle Hidden
