@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowDownRight, Play } from 'lucide-react';
-import { HERO_IMAGE } from '../data/bandData';
+import { getSiteAssetUrl, useSiteContent } from '../data/useSiteContent';
 
 export function HeroSection() {
+  const { content } = useSiteContent();
   const containerRef = useRef<HTMLElement>(null);
   const [imgError, setImgError] = useState(false);
 
@@ -40,7 +41,7 @@ export function HeroSection() {
         >
           {!imgError ? (
             <img
-              src={HERO_IMAGE}
+              src={getSiteAssetUrl(content?.heroImage ?? 'img/WELCOME.webp')}
               alt="Black Star Hits actuando en directo bajo focos rojo oscuro y azul cobalto"
               referrerPolicy="no-referrer"
               onError={() => setImgError(true)}

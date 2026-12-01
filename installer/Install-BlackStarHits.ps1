@@ -191,31 +191,35 @@ if ($port -ne $configuredPort) {
 }
 $appUrl = "http://127.0.0.1:$port"
 
-$launcher = Join-Path $installDirectory 'Start-BlackStarHits.bat'
-$launcherContents = @'
-@echo off
-cd /d "%~dp0"
-call npm run dev
-echo.
-echo El servidor se ha detenido. Pulsa una tecla para cerrar esta ventana.
-pause >nul
-'@
-[System.IO.File]::WriteAllText(
-  $launcher,
-  "$launcherContents`r`n",
-  [System.Text.Encoding]::ASCII
+$startScript = Join-Path $installDirectory 'installer\Start-BlackStarHits.ps1'
+$powerShellExecutable = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$iconCandidates = @(
+  (Join-Path ${env:ProgramFiles(x86)} 'Microsoft\Edge\Application\msedge.exe'),
+  (Join-Path $env:ProgramFiles 'Microsoft\Edge\Application\msedge.exe'),
+  (Join-Path ${env:ProgramFiles(x86)} 'Google\Chrome\Application\chrome.exe'),
+  (Join-Path $env:ProgramFiles 'Google\Chrome\Application\chrome.exe')
 )
-
+$appIcon = $iconCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 $desktop = [Environment]::GetFolderPath('Desktop')
-$shortcutPath = Join-Path $desktop 'Black Star Hits Admin.lnk'
+$shortcutPath = Join-Path $desktop 'Black Star Hits.lnk'
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($shortcutPath)
-$shortcut.TargetPath = $launcher
+$shortcut.TargetPath = $powerShellExecutable
+$shortcut.Arguments = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$startScript`""
 $shortcut.WorkingDirectory = $installDirectory
-$shortcut.Description = 'Inicia el panel local de Black Star Hits'
+$shortcut.Description = 'Abre Black Star Hits como una aplicación local'
+if ($appIcon) {
+  $shortcut.IconLocation = "$appIcon,0"
+} else {
+  $shortcut.IconLocation = "$env:SystemRoot\System32\shell32.dll,220"
+}
 $shortcut.Save()
 
-Start-Process -FilePath $env:ComSpec -ArgumentList @('/c', "`"$launcher`"") -WorkingDirectory $installDirectory
+Start-Process `
+  -FilePath $powerShellExecutable `
+  -ArgumentList @('-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', '-File', "`"$startScript`"") `
+  -WorkingDirectory $installDirectory `
+  -WindowStyle Hidden
 $serverReady = $false
 for ($attempt = 0; $attempt -lt 60; $attempt++) {
   try {
@@ -230,7 +234,6 @@ if (-not $serverReady) {
   throw 'La aplicación no arrancó a tiempo. Revisa la ventana del servidor.'
 }
 
-Start-Process "$appUrl/admin"
 Write-Host "Instalación completada. Acceso directo creado en el escritorio: $shortcutPath"
 Write-Host "Panel local: $appUrl/admin"
-Write-Host 'El panel local abrirá el navegador y cada cambio de conciertos se subirá a GitHub.'
+Write-Host 'El acceso directo abre el panel en una ventana de aplicación y sincroniza los cambios con GitHub.'

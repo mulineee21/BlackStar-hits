@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowLeft, Check, LogOut, Pencil, Plus, RotateCcw, Save, Trash2, Upload } from 'lucide-react';
+import { SiteContentAdmin } from './SiteContentAdmin';
 import { isTourDate, isTourDateList, type TourDate } from '../data/tourTypes';
 
 interface ConcertForm {
@@ -141,6 +142,7 @@ export function AdminPage() {
   const [concerts, setConcerts] = useState<TourDate[]>([]);
   const [form, setForm] = useState(initialForm);
   const [editingConcertId, setEditingConcertId] = useState('');
+  const [adminSection, setAdminSection] = useState<'concerts' | 'band' | 'gallery'>('concerts');
   const [busy, setBusy] = useState(false);
   const [busyConcertId, setBusyConcertId] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -210,6 +212,40 @@ export function AdminPage() {
     }
   };
 
+  const handleLoginAndSync = async () => {
+    if (!username.trim() || !password) {
+      setErrorMessage('Introduce tu usuario y contraseña para iniciar sesión y sincronizar.');
+      return;
+    }
+
+    setBusy(true);
+    setErrorMessage('');
+    setNotice('');
+    try {
+      const login = await requestApi('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password }),
+      });
+      if (!isRecord(login) || login.authenticated !== true) {
+        throw new Error('El servidor no ha confirmado el inicio de sesión.');
+      }
+
+      setAuthenticated(true);
+      setPassword('');
+      setConcerts(sortConcerts(await loadConcerts()));
+      await requestApi('/api/admin/sync', { method: 'POST' });
+      setNotice('Has iniciado sesión y los cambios locales se han sincronizado con GitHub.');
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'No se pudo iniciar sesión y sincronizar el repositorio.'
+      );
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleLogout = async () => {
     setBusy(true);
     setErrorMessage('');
@@ -231,7 +267,7 @@ export function AdminPage() {
     setNotice('');
     try {
       await requestApi('/api/admin/sync', { method: 'POST' });
-      setNotice('Los cambios de conciertos están subidos a GitHub.');
+      setNotice('Los cambios locales del sitio están subidos a GitHub.');
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'No se pudieron subir los cambios a GitHub.');
     } finally {
@@ -414,7 +450,7 @@ export function AdminPage() {
                   className="inline-flex items-center gap-2 rounded-md border border-[#1D4ED8]/60 px-4 py-2.5 text-sm text-[#BFDBFE] transition-colors hover:bg-[#1D4ED8]/20 disabled:opacity-50"
                 >
                   <Upload className="h-4 w-4" aria-hidden="true" />
-                  Sincronizar ahora
+                  Sincronizar repositorio
                 </button>
                 <button
                   type="button"
@@ -473,10 +509,59 @@ export function AdminPage() {
                 >
                   {busy ? 'Comprobando...' : 'Iniciar sesión'}
                 </button>
+                <button
+                  type="button"
+                  onClick={handleLoginAndSync}
+                  disabled={busy}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-[#1D4ED8]/60 px-5 py-3 text-sm font-semibold text-[#BFDBFE] transition-colors hover:bg-[#1D4ED8]/20 disabled:cursor-wait disabled:opacity-50"
+                >
+                  <Upload className="h-4 w-4" aria-hidden="true" />
+                  {busy ? 'Sincronizando...' : 'Iniciar sesión y sincronizar repositorio'}
+                </button>
               </form>
             )}
           </section>
         ) : (
+          <>
+            <nav
+              aria-label="Secciones de administración"
+              className="mb-8 flex flex-wrap gap-2 border-b border-white/10 pb-4"
+            >
+              {([
+                ['concerts', 'Conciertos'],
+                ['band', 'La banda'],
+                ['gallery', 'Galería'],
+              ] as const).map(([section, label]) => (
+                <button
+                  key={section}
+                  type="button"
+                  onClick={() => setAdminSection(section)}
+                  aria-current={adminSection === section ? 'page' : undefined}
+                  className={`rounded-md px-4 py-2.5 text-sm font-semibold transition-colors ${
+                    adminSection === section
+                      ? 'bg-[#1D4ED8] text-white'
+                      : 'border border-white/15 text-[#C4C4CC] hover:border-[#2563EB] hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </nav>
+            {errorMessage && (
+              <p role="alert" className="mb-5 text-sm text-[#F87171]">
+                {errorMessage}
+              </p>
+            )}
+            {notice && (
+              <p role="status" className="mb-5 text-sm text-[#86EFAC]">
+                {notice}
+              </p>
+            )}
+            {adminSection === 'band' ? (
+              <SiteContentAdmin section="band" />
+            ) : adminSection === 'gallery' ? (
+              <SiteContentAdmin section="gallery" />
+            ) : (
           <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <section className="rounded-2xl border border-white/10 bg-[#090A0F] p-6 sm:p-8">
               <h2 className="font-display text-2xl font-bold uppercase">
@@ -593,17 +678,6 @@ export function AdminPage() {
                 </div>
               </div>
 
-              {errorMessage && (
-                <p role="alert" className="mt-5 text-sm text-[#F87171]">
-                  {errorMessage}
-                </p>
-              )}
-              {notice && (
-                <p role="status" className="mt-5 text-sm text-[#86EFAC]">
-                  {notice}
-                </p>
-              )}
-
               <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
                 {concerts.length === 0 ? (
                   <p className="py-8 text-sm text-[#A1A1AA]">Todavía no hay conciertos en la agenda.</p>
@@ -678,6 +752,8 @@ export function AdminPage() {
               </div>
             </section>
           </div>
+            )}
+          </>
         )}
       </div>
     </main>

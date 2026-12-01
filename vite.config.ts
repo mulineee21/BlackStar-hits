@@ -28,8 +28,37 @@ export default defineConfig(() => {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
+          const siteContent = JSON.parse(
+            fs.readFileSync(path.resolve(__dirname, 'data/siteContent.json'), 'utf8')
+          ) as {
+            heroImage?: unknown;
+            band?: { members?: Array<{ image?: unknown }> };
+            gallery?: Array<{ src?: unknown }>;
+          };
+          const contentImages = [
+            siteContent.heroImage,
+            ...(siteContent.band?.members ?? []).map((member) => member.image),
+            ...(siteContent.gallery ?? []).map((photo) => photo.src),
+          ].filter(
+            (imagePath): imagePath is string =>
+              typeof imagePath === 'string' && imagePath.startsWith('img/')
+          );
+          const distImageDirectory = path.resolve(distDir, 'img');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          if (fs.existsSync(distDir)) {
+            fs.mkdirSync(distImageDirectory, {recursive: true});
+            for (const imagePath of new Set(contentImages)) {
+              const source = path.resolve(__dirname, imagePath);
+              if (!source.startsWith(`${path.resolve(__dirname, 'img')}${path.sep}`)) {
+                throw new Error(`Invalid site image path: ${imagePath}`);
+              }
+              if (!fs.existsSync(source)) {
+                throw new Error(`Missing site image: ${imagePath}`);
+              }
+              fs.copyFileSync(source, path.join(distDir, imagePath));
+            }
           }
         },
       },

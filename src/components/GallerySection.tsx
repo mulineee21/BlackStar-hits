@@ -1,9 +1,11 @@
 import { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight, Camera } from 'lucide-react';
-import { GALLERY_PHOTOS } from '../data/bandData';
+import { getSiteAssetUrl, useSiteContent } from '../data/useSiteContent';
 
 export function GallerySection() {
+  const { content, error } = useSiteContent();
+  const gallery = content?.gallery ?? [];
   const galleryRef = useRef<HTMLElement>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
@@ -20,19 +22,19 @@ export function GallerySection() {
       if (lightboxIdx === null) return;
       if (e.key === 'Escape') setLightboxIdx(null);
       if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % GALLERY_PHOTOS.length));
+        setLightboxIdx((prev) => (prev === null ? null : (prev + 1) % gallery.length));
       }
       if (e.key === 'ArrowLeft') {
         setLightboxIdx((prev) =>
-          prev === null ? null : (prev - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+          prev === null ? null : (prev - 1 + gallery.length) % gallery.length
         );
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx]);
+  }, [lightboxIdx, gallery.length]);
 
-  const activePhoto = lightboxIdx !== null ? GALLERY_PHOTOS[lightboxIdx] : null;
+  const activePhoto = lightboxIdx !== null ? gallery[lightboxIdx] : null;
 
   return (
     <section
@@ -41,6 +43,11 @@ export function GallerySection() {
       className="relative bg-[#040406] text-[#ECECF0] py-24 sm:py-32 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {error && (
+          <p role="alert" className="mb-6 text-sm text-[#F87171]">
+            {error}
+          </p>
+        )}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -70,10 +77,24 @@ export function GallerySection() {
           style={{ y: subtleLift }}
           className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5 will-change-transform"
         >
-          {GALLERY_PHOTOS.map((item, idx) => {
+          {gallery.map((item, idx) => {
             const hoverBorder =
               idx % 2 === 0 ? 'hover:border-[#B91C1C]' : 'hover:border-[#1D4ED8]';
             const locColor = idx % 2 === 0 ? 'text-[#EF4444]' : 'text-[#3B82F6]';
+            const spanClass =
+              idx === 0
+                ? 'md:col-span-2 md:row-span-2'
+                : idx % 8 === 0
+                  ? 'md:col-span-2'
+                  : 'md:col-span-1';
+            const aspectClass =
+              idx === 0
+                ? 'aspect-[16/10]'
+                : idx % 5 === 0
+                  ? 'aspect-[16/9]'
+                  : idx % 5 === 1
+                    ? 'aspect-[4/5]'
+                    : 'aspect-[4/3]';
             return (
               <motion.button
                 key={item.id}
@@ -87,13 +108,13 @@ export function GallerySection() {
                   delay: idx * 0.07,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className={`${item.spanClass} group relative rounded-2xl overflow-hidden bg-[#090A0F] border border-white/10 ${hoverBorder} transition-colors duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]`}
+                className={`${spanClass} group relative rounded-2xl overflow-hidden bg-[#090A0F] border border-white/10 ${hoverBorder} transition-colors duration-200 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB]`}
               >
-                <div className={`relative w-full h-full min-h-[240px] ${item.aspectClass} overflow-hidden`}>
+                <div className={`relative w-full h-full min-h-[240px] ${aspectClass} overflow-hidden`}>
                   {!failedImages[item.id] ? (
                     <img
-                      src={item.src}
-                      alt={item.alt}
+                      src={getSiteAssetUrl(item.src)}
+                      alt={item.description}
                       referrerPolicy="no-referrer"
                       onError={() => setFailedImages((p) => ({ ...p, [item.id]: true }))}
                       className="w-full h-full object-cover object-center brightness-[0.86] contrast-[1.08] transition-transform duration-500 ease-out group-hover:scale-105"
@@ -119,6 +140,7 @@ export function GallerySection() {
                     <h3 className="mt-1 font-display text-2xl sm:text-3xl font-bold uppercase text-[#ECECF0]">
                       {item.title}
                     </h3>
+                    <p className="mt-1 line-clamp-2 text-xs text-[#C4C4CC]">{item.description}</p>
                   </div>
                 </div>
               </motion.button>
@@ -162,8 +184,8 @@ export function GallerySection() {
               className="relative max-w-5xl mx-auto w-full flex-1 flex items-center justify-center my-4"
             >
               <img
-                src={activePhoto.src}
-                alt={activePhoto.alt}
+                src={getSiteAssetUrl(activePhoto.src)}
+                alt={activePhoto.description}
                 referrerPolicy="no-referrer"
                 className="max-h-[74vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
               />
@@ -177,8 +199,9 @@ export function GallerySection() {
                 <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#ECECF0]">
                   {activePhoto.title}
                 </h3>
+                <p className="mt-1 max-w-2xl text-sm text-[#C4C4CC]">{activePhoto.description}</p>
                 <p className="font-mono text-xs text-[#A1A1AA] tabular-nums">
-                  {(lightboxIdx ?? 0) + 1} / {GALLERY_PHOTOS.length}
+                  {(lightboxIdx ?? 0) + 1} / {gallery.length}
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -186,7 +209,7 @@ export function GallerySection() {
                   type="button"
                   onClick={() =>
                     setLightboxIdx(
-                      ((lightboxIdx ?? 0) - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length
+                      ((lightboxIdx ?? 0) - 1 + gallery.length) % gallery.length
                     )
                   }
                   aria-label="Foto anterior"
@@ -197,7 +220,7 @@ export function GallerySection() {
                 <button
                   type="button"
                   onClick={() =>
-                    setLightboxIdx(((lightboxIdx ?? 0) + 1) % GALLERY_PHOTOS.length)
+                    setLightboxIdx(((lightboxIdx ?? 0) + 1) % gallery.length)
                   }
                   aria-label="Foto siguiente"
                   className="inline-flex items-center justify-center w-10 h-10 rounded-md border border-white/15 text-[#ECECF0] hover:border-[#B91C1C] transition-colors cursor-pointer"

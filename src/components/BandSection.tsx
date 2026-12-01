@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, X, Disc3, Music2 } from 'lucide-react';
-import { BAND_MEMBERS, type BandMember } from '../data/bandData';
+import type { BandMember } from '../data/bandData';
+import { getSiteAssetUrl, useSiteContent } from '../data/useSiteContent';
 
 function GuitarIllustration() {
   return (
@@ -54,6 +55,7 @@ function DrumsIllustration() {
 }
 
 export function BandSection() {
+  const { content, error } = useSiteContent();
   const [selectedMember, setSelectedMember] = useState<BandMember | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
@@ -65,12 +67,18 @@ export function BandSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const jof = BAND_MEMBERS[0];
-  const others = BAND_MEMBERS.slice(1);
+  const members = content?.band.members ?? [];
+  const jof = members[0];
+  const others = members.slice(1);
 
   return (
     <section id="la-banda" className="relative bg-[#040406] text-[#ECECF0] py-24 sm:py-32">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {error && (
+          <p role="alert" className="mb-6 text-sm text-[#F87171]">
+            {error}
+          </p>
+        )}
         {/* Editorial Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -81,25 +89,25 @@ export function BandSection() {
         >
           <div>
             <p className="font-mono text-xs sm:text-sm text-[#3B82F6] tracking-wide mb-3">
-              01. La Formación Oficial
+              {content?.band.eyebrow}
             </p>
             <h2
               className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}
             >
-              Cinco veteranos unidos por el <span className="text-[#DC2626]">alto voltaje</span>.
+              {content?.band.title}{' '}
+              <span className="text-[#DC2626]">{content?.band.highlight}</span>.
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#A1A1AA] max-w-md leading-relaxed">
-            Sin pistas pregrabadas ni artificios. Pulsa sobre cualquier integrante para descubrir su
-            equipo de escenario, historia e influencias.
+            {content?.band.description}
           </p>
         </motion.div>
 
         {/* Asymmetric 5-Member Editorial Grid */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Featured Frontman Card (Left 5 columns) */}
-          <motion.button
+          {jof && <motion.button
             type="button"
             onClick={() => setSelectedMember(jof)}
             initial={{ opacity: 0, y: 28 }}
@@ -111,7 +119,7 @@ export function BandSection() {
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0C0D14]">
               {jof.image && !failedImages[jof.id] ? (
                 <img
-                  src={jof.image}
+                  src={getSiteAssetUrl(jof.image)}
                   alt={jof.imageAlt || jof.name}
                   referrerPolicy="no-referrer"
                   onError={() => setFailedImages((p) => ({ ...p, [jof.id]: true }))}
@@ -145,7 +153,7 @@ export function BandSection() {
                 {jof.influences}
               </p>
             </div>
-          </motion.button>
+          </motion.button>}
 
           {/* Right 7 columns: 2x2 Grid for Vicente, Antonio, José Gual & Quim */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -173,7 +181,7 @@ export function BandSection() {
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0C0D14]">
                     {member.visualType === 'photo' && member.image && !failedImages[member.id] ? (
                       <img
-                        src={member.image}
+                        src={getSiteAssetUrl(member.image)}
                         alt={member.imageAlt || member.name}
                         referrerPolicy="no-referrer"
                         onError={() => setFailedImages((p) => ({ ...p, [member.id]: true }))}
@@ -181,8 +189,12 @@ export function BandSection() {
                       />
                     ) : member.visualType === 'guitar-svg' ? (
                       <GuitarIllustration />
-                    ) : (
+                    ) : member.visualType === 'drums-svg' ? (
                       <DrumsIllustration />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1A0408] to-[#040E22]">
+                        <Music2 className="h-10 w-10 text-[#3B82F6]/80" />
+                      </div>
                     )}
                     <div
                       aria-hidden="true"

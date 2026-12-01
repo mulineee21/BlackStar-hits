@@ -1,0 +1,531 @@
+{
+  "heroImage": "img/WELCOME.webp",
+  "band": {
+    "eyebrow": "01. La Formación Oficial",
+    "title": "Cinco veteranos unidos por el",
+    "highlight": "alto voltaje",
+    "description": "Sin pistas pregrabadas ni artificios. Pulsa sobre cualquier integrante para descubrir su equipo de escenario, historia e influencias.",
+    "members": [
+      {
+        "id": "jof",
+        "name": "Jof",
+        "alias": "El Tigre del Rock & Roll",
+        "role": "Voz Principal",
+        "eraNote": "Frontman · Presencia Escénica",
+        "bio": "La garganta y el nervio de Black Star Hits. Con un registro rasgado heredado del hard rock británico de los setenta, Jof convierte cada sala en un estadio desde el primer acorde.",
+        "gear": [
+          "Shure 55SH Series II Chrome",
+          "In-Ear Monitor Analógico",
+          "Pedal Preamp Vocal a Válvulas"
+        ],
+        "influences": "Robert Plant · Bon Scott · Klaus Meine",
+        "image": "img/jof.webp",
+        "imageAlt": "Retrato de Jof, cantante de Black Star Hits",
+        "accentColor": "#B91C1C",
+        "visualType": "photo"
+      },
+      {
+        "id": "vicente",
+        "name": "Vicente",
+        "role": "Guitarra y Coros",
+        "eraNote": "Miembro Fundador · Riffs y Armonías",
+        "bio": "Arquitecto fundacional del sonido Black Star Hits. Sus riffs gruesos y afinaciones clásicas sostienen la columna vertebral de la banda con fidelidad absoluta al timbre valvular.",
+        "gear": [
+          "Gibson Les Paul Standard Black/Sunburst",
+          "Cabezal Marshall JCM800 100W",
+          "Overdrive Clásico Analógico"
+        ],
+        "influences": "Jimmy Page · Tony Iommi · Malcolm Young",
+        "image": "img/Vicente.webp",
+        "imageAlt": "Retrato de Vicente, guitarrista de Black Star Hits",
+        "accentColor": "#1D4ED8",
+        "visualType": "photo"
+      },
+      {
+        "id": "antonio",
+        "name": "Antonio",
+        "role": "Guitarra Solista y Coros",
+        "eraNote": "Solos · Dobles Voces",
+        "bio": "Precisión melódica y ataque incisivo en los solos. Forma junto a Vicente un muro de guitarras dobladas al estilo clásico de los ochenta, sumando potencia en los coros de estadio.",
+        "gear": [
+          "Fender Stratocaster Vintage Black",
+          "Amplificador Fender Deluxe Reverb",
+          "Delay Analógico & Wah CryBaby"
+        ],
+        "influences": "Ritchie Blackmore · Ace Frehley · Rudolf Schenker",
+        "image": "img/Antonio.webp",
+        "imageAlt": "Retrato de Antonio, guitarrista de Black Star Hits",
+        "accentColor": "#1D4ED8",
+        "visualType": "photo"
+      },
+      {
+        "id": "jose-gual",
+        "name": "José Gual",
+        "role": "Bajo Eléctrico",
+        "eraNote": "Sección Rítmica · Pulso Grave",
+        "bio": "El peso específico del directo. Líneas de bajo firmes, pegada con púa y dedos que conectan la batería con el muro de guitarras para hacer vibrar el suelo de cada sala.",
+        "gear": [
+          "Fender Precision Bass Sunburst",
+          "Ampeg SVT Classic Stack",
+          "Compresor Óptico de Estudio"
+        ],
+        "influences": "John Paul Jones · Geezer Butler · Cliff Williams",
+        "image": "img/gual.webp",
+        "imageAlt": "Retrato de José Gual, bajista de Black Star Hits",
+        "accentColor": "#B91C1C",
+        "visualType": "photo"
+      },
+      {
+        "id": "quim",
+        "name": "Quim",
+        "role": "Batería y Percusión",
+        "eraNote": "Motor Rítmico · Pegada Clásica",
+        "bio": "Pulso implacable y dinámica de rock clásico. Cada golpe de caja y platillo marca el compás exacto entre el groove pesado de los setenta y la contundencia del heavy ochentero.",
+        "gear": [
+          "Batería Ludwig Vintage Maple",
+          "Platos Zildjian Avedis Series",
+          "Caja Latón Martillado 14x6.5"
+        ],
+        "influences": "John Bonham · Phil Rudd · Cozy Powell",
+        "image": "img/bateria.webp",
+        "imageAlt": "Retrato de Quim, baterista de Black Star Hits",
+        "accentColor": "#00D2FF",
+        "visualType": "photo"
+      }
+    ]
+  },
+  "gallery": [
+    {
+      "id": "legacy-2",
+      "src": "img/2.webp",
+      "title": "Guitarra bajo el sol",
+      "description": "Guitarrista de Black Star Hits tocando en directo",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-3",
+      "src": "img/3.webp",
+      "title": "Bajo y batería, mismo pulso",
+      "description": "José Gual al bajo y Quim a la batería durante una actuación",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-4",
+      "src": "img/4.webp",
+      "title": "La voz que abre el concierto",
+      "description": "Jof cantando en directo con Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-5",
+      "src": "img/5.webp",
+      "title": "Bajo con actitud",
+      "description": "José Gual tocando el bajo durante una actuación",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-6",
+      "src": "img/6.webp",
+      "title": "El riff en blanco y negro",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-7",
+      "src": "img/7.webp",
+      "title": "Mirada de rock",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-8",
+      "src": "img/8.webp",
+      "title": "Antes del siguiente acorde",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-9",
+      "src": "img/9.webp",
+      "title": "El bajo toma el primer plano",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-10",
+      "src": "img/10.webp",
+      "title": "Entre humo y púrpura",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-11",
+      "src": "img/11.webp",
+      "title": "Bàdia Rock XXIV",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-12",
+      "src": "img/12.webp",
+      "title": "Cantar hasta el último acorde",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-13",
+      "src": "img/13.webp",
+      "title": "Howler Toad: noche de rock",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-14",
+      "src": "img/14.webp",
+      "title": "Verde eléctrico",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-15",
+      "src": "img/15.webp",
+      "title": "Acordes a todo volumen",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-16",
+      "src": "img/16.webp",
+      "title": "La estrella en la guitarra",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-17",
+      "src": "img/17.webp",
+      "title": "El bajo no se queda quieto",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-18",
+      "src": "img/18.webp",
+      "title": "Inferno Rock en Terrassa",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-19",
+      "src": "img/19.webp",
+      "title": "La camiseta de la banda",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-20",
+      "src": "img/20.webp",
+      "title": "Rock Live en Ceferino",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-21",
+      "src": "img/21.webp",
+      "title": "Verde eléctrico al bajo",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-22",
+      "src": "img/22.webp",
+      "title": "El público también toca",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-23",
+      "src": "img/23.webp",
+      "title": "Motores, amigos y rock",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-24",
+      "src": "img/24.webp",
+      "title": "Un escenario, cinco historias",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-25",
+      "src": "img/25.webp",
+      "title": "Retratos tras la estrella",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-26",
+      "src": "img/26.webp",
+      "title": "Dos guitarras, una descarga",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-27",
+      "src": "img/27.webp",
+      "title": "La base de todo",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-28",
+      "src": "img/28.webp",
+      "title": "Manos sobre las cuerdas",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-29",
+      "src": "img/29.webp",
+      "title": "Cerca del riff",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-30",
+      "src": "img/30.webp",
+      "title": "Jof al micrófono",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-31",
+      "src": "img/31.webp",
+      "title": "En plena descarga",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-32",
+      "src": "img/32.webp",
+      "title": "Guitarra al aire libre",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-33",
+      "src": "img/33.webp",
+      "title": "El riff sigue sonando",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-34",
+      "src": "img/34.webp",
+      "title": "La voz se apodera del escenario",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-35",
+      "src": "img/35.webp",
+      "title": "José Gual marca el ritmo",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-36",
+      "src": "img/36.webp",
+      "title": "Bajo la luz azul",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-37",
+      "src": "img/37.webp",
+      "title": "Rock clásico, guitarra al frente",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-38",
+      "src": "img/38.webp",
+      "title": "Últimos acordes de la noche",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-45",
+      "src": "img/45.webp",
+      "title": "La noche se enciende",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-46",
+      "src": "img/46.webp",
+      "title": "Rock entre luces rojas",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-47",
+      "src": "img/47.webp",
+      "title": "Primera fila y volumen a tope",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-48",
+      "src": "img/48.webp",
+      "title": "Un directo en rojo y azul",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-49",
+      "src": "img/49.webp",
+      "title": "La banda en plena faena",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-50",
+      "src": "img/50.webp",
+      "title": "Entre amigos y amplificadores",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-51",
+      "src": "img/51.webp",
+      "title": "Guitarras frente a frente",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-52",
+      "src": "img/52.webp",
+      "title": "Duelo de cuerdas",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-53",
+      "src": "img/53.webp",
+      "title": "Cara a cara sobre el escenario",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-54",
+      "src": "img/54.webp",
+      "title": "La banda y su público",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    },
+    {
+      "id": "legacy-55",
+      "src": "img/55.webp",
+      "title": "El último acorde",
+      "description": "Imagen del archivo de Black Star Hits",
+      "location": "Black Star Hits",
+      "year": "Archivo",
+      "cameraNote": "Imagen del archivo de la banda"
+    }
+  ]
+}
