@@ -160,9 +160,10 @@ function isMusicTrack(value: unknown): value is MusicTrack {
     isText(track.number, 20) &&
     isText(track.title, 120) &&
     isText(track.originalArtist, 120) &&
-    (track.year === undefined || isText(track.year, 30)) &&
-    (track.tuning === undefined || isText(track.tuning, 80)) &&
+    (track.year === undefined || track.year === '' || isText(track.year, 30)) &&
+    (track.tuning === undefined || track.tuning === '' || isText(track.tuning, 80)) &&
     (track.bpm === undefined ||
+      track.bpm === 0 ||
       typeof track.bpm === 'number' &&
       Number.isInteger(track.bpm) &&
       track.bpm >= 1 &&
