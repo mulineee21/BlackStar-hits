@@ -58,5 +58,20 @@
     "address": "Parc de Vallparadís, Terrassa, Barcelona",
     "notes": "Sonido clásico de gran formato al aire libre celebrando el inicio de la gira de verano por Cataluña.",
     "completed": true
+  },
+  {
+    "id": "6a745ee9-533b-4a2a-bce9-26834d49a537",
+    "day": "12",
+    "month": "DIC",
+    "year": "2006",
+    "time": "22:00",
+    "city": "Sabadell",
+    "venue": "Griffin",
+    "eventTitle": "ROCK & ROLL",
+    "format": "Concierto completo",
+    "access": "Entrada libre",
+    "address": "Carrer riera sastre, 24",
+    "notes": "sdfsdfsd",
+    "completed": false
   }
 ]
