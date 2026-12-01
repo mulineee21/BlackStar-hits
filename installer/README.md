@@ -8,7 +8,7 @@
 4. Inicia sesión con una cuenta de GitHub que tenga permiso para actualizar el repositorio.
 5. Elige un usuario y una contraseña de administración. Al terminar, se abrirá el panel local.
 
-El panel queda en `http://127.0.0.1` y solo es accesible desde este ordenador. El instalador crea un acceso directo en el escritorio para volver a abrirlo.
+El panel queda en `http://127.0.0.1:3000` (o en el siguiente puerto libre si el 3000 ya está ocupado) y solo es accesible desde este ordenador. El instalador abre la dirección correcta y crea un acceso directo en el escritorio para volver a abrirlo.
 
 ## Publicación de conciertos
 

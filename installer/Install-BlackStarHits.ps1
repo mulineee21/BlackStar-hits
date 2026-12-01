@@ -232,4 +232,5 @@ if (-not $serverReady) {
 
 Start-Process "$appUrl/admin"
 Write-Host "Instalación completada. Acceso directo creado en el escritorio: $shortcutPath"
+Write-Host "Panel local: $appUrl/admin"
 Write-Host 'El panel local abrirá el navegador y cada cambio de conciertos se subirá a GitHub.'
