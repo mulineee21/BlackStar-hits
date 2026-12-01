@@ -1,0 +1,6 @@
+{
+  "name": "Black Star Hits",
+  "description": "Web oficial de Black Star Hits: banda de rock clásico y heavy metal de los años 70 y 80 en Cataluña, con experiencias animadas al hacer scroll.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
