@@ -6,14 +6,17 @@ import {
   useMotionValueEvent,
   AnimatePresence,
 } from 'motion/react';
-import { Volume2, VolumeX, Play } from 'lucide-react';
-import { SETLIST_CHAPTERS, type SetlistTrack } from '../data/bandData';
+import { Play, Volume2, VolumeX } from 'lucide-react';
+import { useSiteContent } from '../data/useSiteContent';
+import { SoundCloudPlayer } from './SoundCloudPlayer';
 
 export function ScrollCraftStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
-  const [playingTrack, setPlayingTrack] = useState<string | null>(null);
-  const audioCtxRef = useRef<AudioContext | null>(null);
+  const [activeTrackId, setActiveTrackId] = useState<string | null>(null);
+  const { content, error } = useSiteContent();
+  const chapters = content?.setlist ?? [];
+  const currentChapter = chapters[activeChapterIdx] ?? chapters[0];
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -27,107 +30,23 @@ export function ScrollCraftStage() {
   const blueGlowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0.28, 0.2, 0.44]);
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (latest < 0.34) {
-      if (activeChapterIdx !== 0) setActiveChapterIdx(0);
-    } else if (latest < 0.68) {
-      if (activeChapterIdx !== 1) setActiveChapterIdx(1);
-    } else {
-      if (activeChapterIdx !== 2) setActiveChapterIdx(2);
-    }
+    if (chapters.length === 0) return;
+    const chapterIdx = Math.min(chapters.length - 1, Math.floor(latest * chapters.length));
+    setActiveChapterIdx((current) => (current === chapterIdx ? current : chapterIdx));
   });
 
   useEffect(() => {
-    return () => {
-      if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        audioCtxRef.current.close().catch(() => {});
-      }
-    };
-  }, []);
-
-  const handlePlayRiffPreview = (track: SetlistTrack) => {
-    if (playingTrack === track.number) {
-      setPlayingTrack(null);
-      return;
-    }
-
-    try {
-      const AudioContextClass =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
-        audioCtxRef.current = new AudioContextClass();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
-        ctx.resume();
-      }
-
-      setPlayingTrack(track.number);
-
-      const shaper = ctx.createWaveShaper();
-      const curve = new Float32Array(256);
-      for (let i = 0; i < 256; i++) {
-        const x = (i * 2) / 256 - 1;
-        curve[i] = ((3 + 22) * x * 20 * (Math.PI / 180)) / (Math.PI + 22 * Math.abs(x));
-      }
-      shaper.curve = curve;
-
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1650, ctx.currentTime);
-
-      const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
-      masterGain.gain.exponentialRampToValueAtTime(0.15, ctx.currentTime + 0.04);
-      masterGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.35);
-
-      shaper.connect(filter);
-      filter.connect(masterGain);
-      masterGain.connect(ctx.destination);
-
-      const now = ctx.currentTime;
-      track.riffFreqs.forEach((freq, idx) => {
-        const start = now + idx * 0.26;
-        const osc1 = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        osc1.type = 'sawtooth';
-        osc2.type = 'triangle';
-        osc1.frequency.setValueAtTime(freq, start);
-        osc2.frequency.setValueAtTime(freq * 1.498, start);
-
-        const noteGain = ctx.createGain();
-        noteGain.gain.setValueAtTime(0.001, start);
-        noteGain.gain.exponentialRampToValueAtTime(0.55, start + 0.025);
-        noteGain.gain.exponentialRampToValueAtTime(0.01, start + 0.45);
-
-        osc1.connect(noteGain);
-        osc2.connect(noteGain);
-        noteGain.connect(shaper);
-
-        osc1.start(start);
-        osc2.start(start);
-        osc1.stop(start + 0.5);
-        osc2.stop(start + 0.5);
-      });
-
-      window.setTimeout(() => {
-        setPlayingTrack((curr) => (curr === track.number ? null : curr));
-      }, 1350);
-    } catch {
-      setPlayingTrack(null);
-    }
-  };
+    setActiveTrackId(null);
+  }, [activeChapterIdx]);
 
   const jumpToChapter = (idx: number) => {
     setActiveChapterIdx(idx);
-    if (!stageRef.current) return;
+    if (!stageRef.current || chapters.length === 0) return;
     const rect = stageRef.current.getBoundingClientRect();
     const docTop = window.scrollY + rect.top;
     const scrollable = stageRef.current.offsetHeight - window.innerHeight;
     if (scrollable > 0) {
-      const targetProgress = idx === 0 ? 0.12 : idx === 1 ? 0.5 : 0.88;
+      const targetProgress = (idx + 0.5) / chapters.length;
       window.scrollTo({
         top: docTop + scrollable * targetProgress,
         behavior: 'smooth',
@@ -135,14 +54,17 @@ export function ScrollCraftStage() {
     }
   };
 
-  const currentChapter = SETLIST_CHAPTERS[activeChapterIdx];
-
   return (
     <section
       id="repertorio"
       ref={stageRef}
       className="relative bg-[#040406] text-[#ECECF0] lg:h-[270vh] border-t border-white/10"
     >
+      {error && (
+        <p role="alert" className="mx-auto max-w-7xl px-5 pt-6 text-sm text-[#F87171] sm:px-8">
+          {error}
+        </p>
+      )}
       {/* Sticky Viewport Stage on Desktop; Flowing Stack on Mobile */}
       <div className="lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] flex items-center overflow-hidden py-16 lg:py-0">
         {/* Scroll-reactive Deep Crimson & Cobalt Stage Glow */}
@@ -263,7 +185,7 @@ export function ScrollCraftStage() {
 
             {/* Chapter Step Scrub Indicators */}
             <div className="mt-5 w-full max-w-[390px] flex items-center justify-between gap-2">
-              {SETLIST_CHAPTERS.map((chap, idx) => {
+              {chapters.map((chap, idx) => {
                 const isActive = idx === activeChapterIdx;
                 return (
                   <button
@@ -289,93 +211,121 @@ export function ScrollCraftStage() {
               02. Repertorio Interactivo · Desliza para avanzar
             </p>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={currentChapter.id}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h2
-                    className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
-                    style={{ fontSize: 'clamp(2.35rem, 4.2vw, 3.75rem)' }}
+            {currentChapter ? (
+              <>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={currentChapter.id}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -14 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    {currentChapter.title}
-                  </h2>
-                  <span className="font-mono text-xs text-[#EF4444]">
-                    {currentChapter.vinylLabel}
+                    <div className="flex flex-wrap items-baseline justify-between gap-4">
+                      <h2
+                        className="font-display font-extrabold uppercase tracking-tight text-[#ECECF0] leading-[0.94] text-balance"
+                        style={{ fontSize: 'clamp(2.35rem, 4.2vw, 3.75rem)' }}
+                      >
+                        {currentChapter.title}
+                      </h2>
+                      <span className="font-mono text-xs text-[#EF4444]">
+                        {currentChapter.vinylLabel}
+                      </span>
+                    </div>
+
+                    <p className="mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl leading-relaxed">
+                      {currentChapter.description}
+                    </p>
+
+                    <div className="mt-7 divide-y divide-white/10 border-y border-white/10">
+                      {currentChapter.tracks.length === 0 ? (
+                        <p className="py-6 text-sm text-[#A1A1AA]">
+                          No hay canciones en este capítulo.
+                        </p>
+                      ) : (
+                        currentChapter.tracks.map((track) => {
+                          const isActive = activeTrackId === track.id;
+                          return (
+                            <div key={track.id} className="py-4">
+                              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                                <div className="flex min-w-0 items-baseline gap-4">
+                                  <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[#EF4444]">
+                                    {track.number}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <h3 className="truncate font-display text-2xl font-bold uppercase text-[#ECECF0] sm:text-3xl">
+                                      {track.title}
+                                    </h3>
+                                    <p className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
+                                      <span className="text-[#3B82F6]">{track.originalArtist}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="font-mono tabular-nums">{track.year}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="font-mono">{track.tuning}</span>
+                                      <span aria-hidden="true">·</span>
+                                      <span className="font-mono tabular-nums">{track.bpm} BPM</span>
+                                    </p>
+                                  </div>
+                                </div>
+
+                                {track.soundcloudUrl ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => setActiveTrackId(isActive ? null : track.id)}
+                                    aria-label={`${isActive ? 'Cerrar' : 'Reproducir'} ${track.title}`}
+                                    aria-expanded={isActive}
+                                    className={`inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-md px-3.5 py-2 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
+                                      isActive
+                                        ? 'bg-[#1D4ED8] text-white neon-blue-glow'
+                                        : 'border border-white/15 bg-[#090A0F] text-[#ECECF0] hover:border-[#B91C1C] hover:text-[#EF4444]'
+                                    }`}
+                                  >
+                                    {isActive ? (
+                                      <>
+                                        <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+                                        <span>Cerrar reproductor</span>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <Play className="h-3.5 w-3.5 text-[#DC2626]" aria-hidden="true" />
+                                        <span>Reproducir</span>
+                                      </>
+                                    )}
+                                  </button>
+                                ) : (
+                                  <span className="shrink-0 text-xs text-[#71717A]">
+                                    Añade el enlace de SoundCloud desde el panel
+                                  </span>
+                                )}
+                              </div>
+                              {isActive && track.soundcloudUrl && (
+                                <SoundCloudPlayer
+                                  key={track.id}
+                                  trackUrl={track.soundcloudUrl}
+                                  title={track.title}
+                                  artist={track.originalArtist}
+                                />
+                              )}
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                <div className="mt-5 flex items-center gap-2 text-xs font-mono text-[#71717A]">
+                  <Volume2 className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
+                  <span>
+                    Reproduce desde SoundCloud; cada reproductor incluye controles de pausa y volumen.
                   </span>
                 </div>
-
-                <p className="mt-3 text-sm sm:text-base text-[#A1A1AA] max-w-2xl leading-relaxed">
-                  {currentChapter.description}
-                </p>
-
-                {/* Tracklist Rows */}
-                <div className="mt-7 divide-y divide-white/10 border-y border-white/10">
-                  {currentChapter.tracks.map((track) => {
-                    const isPlaying = playingTrack === track.number;
-                    return (
-                      <div
-                        key={track.number}
-                        className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                      >
-                        <div className="flex items-baseline gap-4 min-w-0">
-                          <span className="font-mono text-xs text-[#EF4444] font-semibold tabular-nums shrink-0">
-                            {track.number}
-                          </span>
-                          <div className="min-w-0">
-                            <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#ECECF0] truncate">
-                              {track.title}
-                            </h3>
-                            <p className="text-xs text-[#A1A1AA] flex flex-wrap items-center gap-2">
-                              <span className="text-[#3B82F6]">{track.originalArtist}</span>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-mono tabular-nums">{track.year}</span>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-mono">{track.tuning}</span>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-mono tabular-nums">{track.bpm} BPM</span>
-                            </p>
-                          </div>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => handlePlayRiffPreview(track)}
-                          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] ${
-                            isPlaying
-                              ? 'bg-[#1D4ED8] text-white neon-blue-glow'
-                              : 'bg-[#090A0F] text-[#ECECF0] border border-white/15 hover:border-[#B91C1C] hover:text-[#EF4444]'
-                          }`}
-                        >
-                          {isPlaying ? (
-                            <>
-                              <VolumeX className="w-3.5 h-3.5" />
-                              <span>Sonando acorde</span>
-                            </>
-                          ) : (
-                            <>
-                              <Play className="w-3.5 h-3.5 text-[#DC2626]" />
-                              <span>Escuchar pulso</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            <div className="mt-5 flex items-center gap-2 text-xs font-mono text-[#71717A]">
-              <Volume2 className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>
-                Pulsa «Escuchar pulso» para probar la distorsión de guitarra en directo vía Web Audio.
-              </span>
-            </div>
+              </>
+            ) : (
+              <p role="status" className="py-8 text-sm text-[#A1A1AA]">
+                Cargando canciones...
+              </p>
+            )}
           </div>
         </div>
       </div>

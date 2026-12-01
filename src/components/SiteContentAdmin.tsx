@@ -1,10 +1,23 @@
-import { useEffect, useState, type ChangeEvent } from 'react';
-import { ImagePlus, Plus, Save, Trash2, Upload } from 'lucide-react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Disc3, ImagePlus, Music2, Plus, Save, Trash2, Upload } from 'lucide-react';
 import type { BandMember } from '../data/bandData';
 import { getSiteAssetUrl } from '../data/useSiteContent';
-import { isSiteContent, type GalleryPhoto, type SiteContent } from '../data/siteContent';
+import {
+  isSiteContent,
+  isSoundCloudTrackUrl,
+  type GalleryPhoto,
+  type MusicTrack,
+  type SiteContent,
+} from '../data/siteContent';
 
-type EditorSection = 'band' | 'gallery';
+type EditorSection = 'band' | 'gallery' | 'music';
+
+function nextTrackNumber(chapter: { index: string; tracks: MusicTrack[] }): string {
+  const prefix = ['A', 'B', 'C'][Number(chapter.index) - 1] ?? chapter.index;
+  let number = 1;
+  while (chapter.tracks.some((track) => track.number === `${prefix}${number}`)) number += 1;
+  return `${prefix}${number}`;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
@@ -133,7 +146,11 @@ export function SiteContentAdmin({ section }: { section: EditorSection }) {
     <section className="rounded-2xl border border-white/10 bg-[#090A0F] p-6 sm:p-8">
       <div className="mb-6">
         <h2 className="font-display text-2xl font-bold uppercase">
-          {section === 'band' ? 'Editar La banda' : 'Editar galería'}
+          {section === 'band'
+            ? 'Editar La banda'
+            : section === 'gallery'
+              ? 'Editar galería'
+              : 'Editar canciones'}
         </h2>
         <p className="mt-2 text-sm text-[#A1A1AA]">
           Edita el contenido y las imágenes desde tu ordenador. Los cambios se publican al guardarlos.
@@ -159,8 +176,16 @@ export function SiteContentAdmin({ section }: { section: EditorSection }) {
           onSave={saveContent}
           onChange={setContent}
         />
-      ) : (
+      ) : section === 'gallery' ? (
         <GalleryEditor
+          content={content}
+          busy={busy}
+          onUpload={uploadImage}
+          onSave={saveContent}
+          onChange={setContent}
+        />
+      ) : (
+        <MusicEditor
           content={content}
           busy={busy}
           onUpload={uploadImage}
@@ -556,6 +581,246 @@ function GalleryEditor({ content, busy, onUpload, onSave, onChange }: EditorProp
   );
 }
 
+function MusicEditor({ content, busy, onSave, onChange }: EditorProps) {
+  const firstChapter = content.setlist[0];
+  const [newTrack, setNewTrack] = useState({
+    chapterId: firstChapter?.id ?? '',
+    number: firstChapter ? nextTrackNumber(firstChapter) : '',
+    title: '',
+    originalArtist: '',
+    year: String(new Date().getFullYear()),
+    tuning: 'E Standard',
+    bpm: '100',
+    soundcloudUrl: '',
+  });
+  const [validationError, setValidationError] = useState('');
+
+  const updateTrack = (chapterId: string, trackId: string, patch: Partial<MusicTrack>) => {
+    onChange({
+      ...content,
+      setlist: content.setlist.map((chapter) =>
+        chapter.id === chapterId
+          ? {
+              ...chapter,
+              tracks: chapter.tracks.map((track) =>
+                track.id === trackId ? { ...track, ...patch } : track
+              ),
+            }
+          : chapter
+      ),
+    });
+  };
+
+  const validateSoundCloudLinks = (siteContent: SiteContent): boolean => {
+    const invalidTrack = siteContent.setlist
+      .flatMap((chapter) => chapter.tracks)
+      .find((track) => track.soundcloudUrl && !isSoundCloudTrackUrl(track.soundcloudUrl));
+    if (invalidTrack) {
+      setValidationError(`El enlace de SoundCloud de «${invalidTrack.title}» no es válido.`);
+      return false;
+    }
+    if (!isSiteContent(siteContent)) {
+      setValidationError('Revisa los datos de las canciones: faltan campos o hay números repetidos.');
+      return false;
+    }
+    setValidationError('');
+    return true;
+  };
+
+  const saveMusic = () => {
+    if (validateSoundCloudLinks(content)) void onSave(content);
+  };
+
+  const removeTrack = async (chapterId: string, track: MusicTrack) => {
+    if (!window.confirm(`¿Eliminar «${track.title}» del repertorio?`)) return;
+    const updatedContent = {
+      ...content,
+      setlist: content.setlist.map((chapter) =>
+        chapter.id === chapterId
+          ? { ...chapter, tracks: chapter.tracks.filter((item) => item.id !== track.id) }
+          : chapter
+      ),
+    };
+    if (validateSoundCloudLinks(updatedContent)) await onSave(updatedContent);
+  };
+
+  const addTrack = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const chapter = content.setlist.find((item) => item.id === newTrack.chapterId);
+    const soundcloudUrl = newTrack.soundcloudUrl.trim();
+    if (!chapter || !isSoundCloudTrackUrl(soundcloudUrl)) {
+      setValidationError('Introduce un enlace seguro de una canción de SoundCloud.');
+      return;
+    }
+    if (chapter.tracks.some((track) => track.number === newTrack.number.trim())) {
+      setValidationError('Ese número ya se utiliza en este capítulo.');
+      return;
+    }
+
+    const track: MusicTrack = {
+      id: crypto.randomUUID(),
+      number: newTrack.number.trim(),
+      title: newTrack.title.trim(),
+      originalArtist: newTrack.originalArtist.trim(),
+      year: newTrack.year.trim(),
+      tuning: newTrack.tuning.trim(),
+      bpm: Number(newTrack.bpm),
+      soundcloudUrl,
+    };
+    const updatedContent = {
+      ...content,
+      setlist: content.setlist.map((item) =>
+        item.id === chapter.id ? { ...item, tracks: [...item.tracks, track] } : item
+      ),
+    };
+    if (!validateSoundCloudLinks(updatedContent)) return;
+    if (await onSave(updatedContent)) {
+      const savedChapter = updatedContent.setlist.find((item) => item.id === chapter.id);
+      setNewTrack((current) => ({
+        ...current,
+        number: savedChapter ? nextTrackNumber(savedChapter) : current.number,
+        title: '',
+        originalArtist: '',
+        soundcloudUrl: '',
+      }));
+    }
+  };
+
+  return (
+    <div className="space-y-7">
+      <p className="text-sm text-[#A1A1AA]">
+        Administra las canciones del repertorio y pega el enlace de SoundCloud de cada tema. Los cambios se guardan y sincronizan con GitHub.
+      </p>
+
+      {validationError && (
+        <p role="alert" className="text-sm text-[#F87171]">
+          {validationError}
+        </p>
+      )}
+
+      <form onSubmit={addTrack} className="rounded-xl border border-[#1D4ED8]/40 bg-[#080B14] p-5 sm:p-6">
+        <div className="mb-5 flex items-center gap-3">
+          <Music2 className="h-5 w-5 text-[#3B82F6]" aria-hidden="true" />
+          <div>
+            <h3 className="font-display text-lg font-bold uppercase">Añadir canción</h3>
+            <p className="text-xs text-[#A1A1AA]">Solo se aceptan enlaces HTTPS de SoundCloud.</p>
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="block text-xs font-mono text-[#A1A1AA]">
+            Capítulo
+            <select
+              value={newTrack.chapterId}
+              onChange={(event) => {
+                const chapter = content.setlist.find((item) => item.id === event.target.value);
+                if (!chapter) return;
+                setNewTrack((current) => ({
+                  ...current,
+                  chapterId: chapter.id,
+                  number: nextTrackNumber(chapter),
+                }));
+              }}
+              className="mt-2 w-full rounded-md border border-white/15 bg-[#040406] px-3 py-2.5 text-sm text-[#ECECF0] focus:border-[#2563EB] focus:outline-none"
+            >
+              {content.setlist.map((chapter) => (
+                <option key={chapter.id} value={chapter.id}>
+                  {chapter.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <TextInput required label="N.º" value={newTrack.number} onChange={(number) => setNewTrack((current) => ({ ...current, number }))} />
+          <TextInput required label="Título" value={newTrack.title} onChange={(title) => setNewTrack((current) => ({ ...current, title }))} />
+          <TextInput required label="Artista" value={newTrack.originalArtist} onChange={(originalArtist) => setNewTrack((current) => ({ ...current, originalArtist }))} />
+          <TextInput required label="Año" value={newTrack.year} onChange={(year) => setNewTrack((current) => ({ ...current, year }))} />
+          <TextInput required label="Afinación" value={newTrack.tuning} onChange={(tuning) => setNewTrack((current) => ({ ...current, tuning }))} />
+          <TextInput required label="BPM" type="number" value={newTrack.bpm} onChange={(bpm) => setNewTrack((current) => ({ ...current, bpm }))} />
+          <TextInput
+            required
+            label="Enlace de SoundCloud"
+            type="url"
+            placeholder="https://soundcloud.com/..."
+            value={newTrack.soundcloudUrl}
+            onChange={(soundcloudUrl) => setNewTrack((current) => ({ ...current, soundcloudUrl }))}
+          />
+        </div>
+        <button
+          type="submit"
+          disabled={busy || !newTrack.title.trim() || !newTrack.originalArtist.trim() || !newTrack.soundcloudUrl.trim()}
+          className="mt-5 inline-flex items-center gap-2 rounded-md bg-[#991B1B] px-4 py-3 text-sm font-semibold text-white hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Plus className="h-4 w-4" aria-hidden="true" />
+          Añadir y publicar canción
+        </button>
+      </form>
+
+      {content.setlist.map((chapter) => (
+        <section key={chapter.id} className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 border-b border-white/10 pb-3">
+            <div>
+              <p className="font-mono text-xs text-[#3B82F6]">{chapter.decade}</p>
+              <h3 className="font-display text-xl font-bold uppercase">{chapter.title}</h3>
+            </div>
+            <p className="text-xs text-[#A1A1AA]">
+              {chapter.tracks.length} {chapter.tracks.length === 1 ? 'canción' : 'canciones'}
+            </p>
+          </div>
+
+          {chapter.tracks.length === 0 ? (
+            <p className="py-5 text-sm text-[#A1A1AA]">Todavía no hay canciones en este capítulo.</p>
+          ) : (
+            chapter.tracks.map((track) => (
+              <article key={track.id} className="rounded-xl border border-white/10 p-4 sm:p-5">
+                <div className="mb-4 flex items-center gap-3">
+                  <Disc3 className="h-5 w-5 text-[#DC2626]" aria-hidden="true" />
+                  <h4 className="font-display text-lg font-bold uppercase">
+                    {track.number} · {track.title}
+                  </h4>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  <TextInput label="N.º" value={track.number} onChange={(number) => updateTrack(chapter.id, track.id, { number })} />
+                  <TextInput label="Título" value={track.title} onChange={(title) => updateTrack(chapter.id, track.id, { title })} />
+                  <TextInput label="Artista" value={track.originalArtist} onChange={(originalArtist) => updateTrack(chapter.id, track.id, { originalArtist })} />
+                  <TextInput label="Año" value={track.year} onChange={(year) => updateTrack(chapter.id, track.id, { year })} />
+                  <TextInput label="Afinación" value={track.tuning} onChange={(tuning) => updateTrack(chapter.id, track.id, { tuning })} />
+                  <TextInput label="BPM" type="number" value={String(track.bpm)} onChange={(bpm) => updateTrack(chapter.id, track.id, { bpm: Number(bpm) })} />
+                  <TextInput
+                    label="Enlace de SoundCloud"
+                    type="url"
+                    placeholder="https://soundcloud.com/..."
+                    value={track.soundcloudUrl}
+                    onChange={(soundcloudUrl) => updateTrack(chapter.id, track.id, { soundcloudUrl })}
+                  />
+                </div>
+                <div className="mt-4 flex flex-wrap justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void removeTrack(chapter.id, track)}
+                    disabled={busy}
+                    className="inline-flex items-center gap-2 rounded-md border border-[#EF4444]/40 px-3 py-2 text-xs text-[#FCA5A5] hover:bg-[#EF4444]/10 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    Eliminar canción
+                  </button>
+                  <button
+                    type="button"
+                    onClick={saveMusic}
+                    disabled={busy}
+                    className="inline-flex items-center gap-2 rounded-md border border-[#1D4ED8]/60 px-3 py-2 text-xs text-[#BFDBFE] hover:bg-[#1D4ED8]/20 disabled:opacity-50"
+                  >
+                    <Save className="h-4 w-4" aria-hidden="true" />
+                    Guardar canciones
+                  </button>
+                </div>
+              </article>
+            ))
+          )}
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function ImagePreview({ path, alt, emptyLabel = 'No se ha seleccionado una imagen' }: { path?: string; alt: string; emptyLabel?: string }) {
   return path ? (
     <img
@@ -574,16 +839,28 @@ function TextInput({
   label,
   value,
   onChange,
+  type = 'text',
+  placeholder,
+  required = false,
 }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  type?: string;
+  placeholder?: string;
+  required?: boolean;
 }) {
   return (
     <label className="block text-xs font-mono text-[#A1A1AA]">
       {label}
       <input
+        type={type}
         value={value}
+        placeholder={placeholder}
+        required={required}
+        min={type === 'number' ? 1 : undefined}
+        max={type === 'number' ? 400 : undefined}
+        step={type === 'number' ? 1 : undefined}
         onChange={(event) => onChange(event.target.value)}
         className="mt-2 w-full rounded-md border border-white/15 bg-[#040406] px-3 py-2.5 text-sm text-[#ECECF0] focus:border-[#2563EB] focus:outline-none"
       />

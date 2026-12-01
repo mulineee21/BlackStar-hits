@@ -142,7 +142,9 @@ export function AdminPage() {
   const [concerts, setConcerts] = useState<TourDate[]>([]);
   const [form, setForm] = useState(initialForm);
   const [editingConcertId, setEditingConcertId] = useState('');
-  const [adminSection, setAdminSection] = useState<'concerts' | 'band' | 'gallery'>('concerts');
+  const [adminSection, setAdminSection] = useState<
+    'concerts' | 'band' | 'gallery' | 'music'
+  >('concerts');
   const [busy, setBusy] = useState(false);
   const [busyConcertId, setBusyConcertId] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -531,6 +533,7 @@ export function AdminPage() {
                 ['concerts', 'Conciertos'],
                 ['band', 'La banda'],
                 ['gallery', 'Galería'],
+                ['music', 'Canciones'],
               ] as const).map(([section, label]) => (
                 <button
                   key={section}
@@ -561,6 +564,8 @@ export function AdminPage() {
               <SiteContentAdmin section="band" />
             ) : adminSection === 'gallery' ? (
               <SiteContentAdmin section="gallery" />
+            ) : adminSection === 'music' ? (
+              <SiteContentAdmin section="music" />
             ) : (
           <div className="grid grid-cols-1 items-start gap-8 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <section className="rounded-2xl border border-white/10 bg-[#090A0F] p-6 sm:p-8">

@@ -94,6 +94,131 @@
       }
     ]
   },
+  "setlist": [
+    {
+      "id": "roots-70s",
+      "index": "01",
+      "decade": "1970 — 1978",
+      "title": "Raíces y Riffs de Hierro",
+      "subtitle": "El nacimiento del hard rock pesado",
+      "description": "Válvulas saturadas al límite, afinaciones graves y blues eléctrico llevado a la máxima potencia. La base histórica sobre la que nace el repertorio de Black Star Hits.",
+      "vinylLabel": "CARA A · RAÍCES 70s",
+      "tracks": [
+        {
+          "id": "roots-70s-a1",
+          "number": "A1",
+          "title": "Whole Lotta Love",
+          "originalArtist": "Led Zeppelin",
+          "year": "1969",
+          "tuning": "E Standard",
+          "bpm": 89,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "roots-70s-a2",
+          "number": "A2",
+          "title": "Paranoid",
+          "originalArtist": "Black Sabbath",
+          "year": "1970",
+          "tuning": "E Standard",
+          "bpm": 163,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "roots-70s-a3",
+          "number": "A3",
+          "title": "Smoke on the Water",
+          "originalArtist": "Deep Purple",
+          "year": "1972",
+          "tuning": "G Minor Riff",
+          "bpm": 112,
+          "soundcloudUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "arena-80s",
+      "index": "02",
+      "decade": "1979 — 1988",
+      "title": "Alto Voltaje y Estadios",
+      "subtitle": "Guitarras dobladas y estribillos inmortales",
+      "description": "Cuando el rock llenó recintos enteros. Coros coreables desde la primera fila, baterías sólidas como un reloj y riffs que no entienden de modas.",
+      "vinylLabel": "CARA B · ESTADIOS 80s",
+      "tracks": [
+        {
+          "id": "arena-80s-b1",
+          "number": "B1",
+          "title": "Highway to Hell",
+          "originalArtist": "AC/DC",
+          "year": "1979",
+          "tuning": "Eb / A5",
+          "bpm": 116,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "arena-80s-b2",
+          "number": "B2",
+          "title": "Rock You Like a Hurricane",
+          "originalArtist": "Scorpions",
+          "year": "1984",
+          "tuning": "E Minor",
+          "bpm": 125,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "arena-80s-b3",
+          "number": "B3",
+          "title": "Detroit Rock City",
+          "originalArtist": "Kiss",
+          "year": "1976",
+          "tuning": "Eb Standard",
+          "bpm": 130,
+          "soundcloudUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "groove-encores",
+      "index": "03",
+      "decade": "1989 — SIEMPRE",
+      "title": "Groove y Bises de Medianoche",
+      "subtitle": "El cierre eléctrico en cada sala",
+      "description": "El tramo final del concierto donde la pista arde: guitarras funk-rock afiladas, solos compartidos entre Vicente y Antonio y el último rugido de Jof con el público.",
+      "vinylLabel": "CARA C · BISES EN VIVO",
+      "tracks": [
+        {
+          "id": "groove-encores-c1",
+          "number": "C1",
+          "title": "Are You Gonna Go My Way",
+          "originalArtist": "Lenny Kravitz",
+          "year": "1993",
+          "tuning": "E Riff",
+          "bpm": 129,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "groove-encores-c2",
+          "number": "C2",
+          "title": "Back in Black",
+          "originalArtist": "AC/DC",
+          "year": "1980",
+          "tuning": "E · D · A",
+          "bpm": 94,
+          "soundcloudUrl": ""
+        },
+        {
+          "id": "groove-encores-c3",
+          "number": "C3",
+          "title": "Iron Man",
+          "originalArtist": "Black Sabbath",
+          "year": "1970",
+          "tuning": "B5 · D5 · E5",
+          "bpm": 78,
+          "soundcloudUrl": ""
+        }
+      ]
+    }
+  ],
   "gallery": [
     {
       "id": "legacy-2",
