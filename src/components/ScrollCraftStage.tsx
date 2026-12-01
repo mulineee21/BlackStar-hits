@@ -256,15 +256,7 @@ export function ScrollCraftStage() {
                                     <h3 className="truncate font-display text-2xl font-bold uppercase text-[#ECECF0] sm:text-3xl">
                                       {track.title}
                                     </h3>
-                                    <p className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
-                                      <span className="text-[#3B82F6]">{track.originalArtist}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span className="font-mono tabular-nums">{track.year}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span className="font-mono">{track.tuning}</span>
-                                      <span aria-hidden="true">·</span>
-                                      <span className="font-mono tabular-nums">{track.bpm} BPM</span>
-                                    </p>
+                                    <p className="text-xs text-[#3B82F6]">{track.originalArtist}</p>
                                   </div>
                                 </div>
 

@@ -23,9 +23,9 @@ export interface MusicTrack {
   number: string;
   title: string;
   originalArtist: string;
-  year: string;
-  tuning: string;
-  bpm: number;
+  year?: string;
+  tuning?: string;
+  bpm?: number;
   soundcloudUrl: string;
 }
 
@@ -160,12 +160,13 @@ function isMusicTrack(value: unknown): value is MusicTrack {
     isText(track.number, 20) &&
     isText(track.title, 120) &&
     isText(track.originalArtist, 120) &&
-    isText(track.year, 30) &&
-    isText(track.tuning, 80) &&
-    typeof track.bpm === 'number' &&
-    Number.isInteger(track.bpm) &&
-    track.bpm >= 1 &&
-    track.bpm <= 400 &&
+    (track.year === undefined || isText(track.year, 30)) &&
+    (track.tuning === undefined || isText(track.tuning, 80)) &&
+    (track.bpm === undefined ||
+      typeof track.bpm === 'number' &&
+      Number.isInteger(track.bpm) &&
+      track.bpm >= 1 &&
+      track.bpm <= 400) &&
     typeof track.soundcloudUrl === 'string' &&
     track.soundcloudUrl.length <= 2000 &&
     (track.soundcloudUrl === '' || isSoundCloudTrackUrl(track.soundcloudUrl))

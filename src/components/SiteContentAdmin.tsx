@@ -588,9 +588,6 @@ function MusicEditor({ content, busy, onSave, onChange }: EditorProps) {
     number: firstChapter ? nextTrackNumber(firstChapter) : '',
     title: '',
     originalArtist: '',
-    year: String(new Date().getFullYear()),
-    tuning: 'E Standard',
-    bpm: '100',
     soundcloudUrl: '',
   });
   const [validationError, setValidationError] = useState('');
@@ -662,9 +659,6 @@ function MusicEditor({ content, busy, onSave, onChange }: EditorProps) {
       number: newTrack.number.trim(),
       title: newTrack.title.trim(),
       originalArtist: newTrack.originalArtist.trim(),
-      year: newTrack.year.trim(),
-      tuning: newTrack.tuning.trim(),
-      bpm: Number(newTrack.bpm),
       soundcloudUrl,
     };
     const updatedContent = {
@@ -732,9 +726,6 @@ function MusicEditor({ content, busy, onSave, onChange }: EditorProps) {
           <TextInput required label="N.º" value={newTrack.number} onChange={(number) => setNewTrack((current) => ({ ...current, number }))} />
           <TextInput required label="Título" value={newTrack.title} onChange={(title) => setNewTrack((current) => ({ ...current, title }))} />
           <TextInput required label="Artista" value={newTrack.originalArtist} onChange={(originalArtist) => setNewTrack((current) => ({ ...current, originalArtist }))} />
-          <TextInput required label="Año" value={newTrack.year} onChange={(year) => setNewTrack((current) => ({ ...current, year }))} />
-          <TextInput required label="Afinación" value={newTrack.tuning} onChange={(tuning) => setNewTrack((current) => ({ ...current, tuning }))} />
-          <TextInput required label="BPM" type="number" value={newTrack.bpm} onChange={(bpm) => setNewTrack((current) => ({ ...current, bpm }))} />
           <TextInput
             required
             label="Enlace de SoundCloud"
@@ -781,9 +772,6 @@ function MusicEditor({ content, busy, onSave, onChange }: EditorProps) {
                   <TextInput label="N.º" value={track.number} onChange={(number) => updateTrack(chapter.id, track.id, { number })} />
                   <TextInput label="Título" value={track.title} onChange={(title) => updateTrack(chapter.id, track.id, { title })} />
                   <TextInput label="Artista" value={track.originalArtist} onChange={(originalArtist) => updateTrack(chapter.id, track.id, { originalArtist })} />
-                  <TextInput label="Año" value={track.year} onChange={(year) => updateTrack(chapter.id, track.id, { year })} />
-                  <TextInput label="Afinación" value={track.tuning} onChange={(tuning) => updateTrack(chapter.id, track.id, { tuning })} />
-                  <TextInput label="BPM" type="number" value={String(track.bpm)} onChange={(bpm) => updateTrack(chapter.id, track.id, { bpm: Number(bpm) })} />
                   <TextInput
                     label="Enlace de SoundCloud"
                     type="url"
