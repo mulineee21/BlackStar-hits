@@ -199,22 +199,12 @@
         {
           "id": "groove-encores-c2",
           "number": "C2",
-          "title": "Back in Black",
-          "originalArtist": "AC/DC",
+          "title": "Runnin wild",
+          "originalArtist": "Airbourne",
           "year": "1980",
           "tuning": "E · D · A",
           "bpm": 94,
-          "soundcloudUrl": ""
-        },
-        {
-          "id": "groove-encores-c3",
-          "number": "C3",
-          "title": "Iron Man",
-          "originalArtist": "Black Sabbath",
-          "year": "1970",
-          "tuning": "B5 · D5 · E5",
-          "bpm": 78,
-          "soundcloudUrl": ""
+          "soundcloudUrl": "https://soundcloud.com/blackstarhits/runnin-wild?si=8c67fe3d8d3d4ffc943bd50300945ba9&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing"
         }
       ]
     }
