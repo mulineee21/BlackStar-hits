@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import {
   motion,
   useScroll,
@@ -17,6 +17,9 @@ export function ScrollCraftStage() {
   const { content, error } = useSiteContent();
   const chapters = content?.setlist ?? [];
   const currentChapter = chapters[activeChapterIdx] ?? chapters[0];
+  const activeTrack = chapters
+    .flatMap((chapter) => chapter.tracks)
+    .find((track) => track.id === activeTrackId);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -34,10 +37,6 @@ export function ScrollCraftStage() {
     const chapterIdx = Math.min(chapters.length - 1, Math.floor(latest * chapters.length));
     setActiveChapterIdx((current) => (current === chapterIdx ? current : chapterIdx));
   });
-
-  useEffect(() => {
-    setActiveTrackId(null);
-  }, [activeChapterIdx]);
 
   const jumpToChapter = (idx: number) => {
     setActiveChapterIdx(idx);
@@ -290,14 +289,6 @@ export function ScrollCraftStage() {
                                   </span>
                                 )}
                               </div>
-                              {isActive && track.soundcloudUrl && (
-                                <SoundCloudPlayer
-                                  key={track.id}
-                                  trackUrl={track.soundcloudUrl}
-                                  title={track.title}
-                                  artist={track.originalArtist}
-                                />
-                              )}
                             </div>
                           );
                         })
@@ -305,6 +296,29 @@ export function ScrollCraftStage() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
+
+                {activeTrack?.soundcloudUrl && (
+                  <div className="mt-5">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <p className="font-mono text-[#A1A1AA]">
+                        Reproduciendo: <span className="text-[#ECECF0]">{activeTrack.title}</span>
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTrackId(null)}
+                        className="text-[#A1A1AA] underline decoration-white/30 underline-offset-2 hover:text-white"
+                      >
+                        Cerrar reproductor
+                      </button>
+                    </div>
+                    <SoundCloudPlayer
+                      key={activeTrack.id}
+                      trackUrl={activeTrack.soundcloudUrl}
+                      title={activeTrack.title}
+                      artist={activeTrack.originalArtist}
+                    />
+                  </div>
+                )}
 
                 <div className="mt-5 flex items-center gap-2 text-xs font-mono text-[#71717A]">
                   <Volume2 className="h-3.5 w-3.5 text-[#3B82F6]" aria-hidden="true" />
